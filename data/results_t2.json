@@ -1,0 +1,325 @@
+{
+  "additive_variance_dilution_budget_90GeV_P4": [
+    {
+      "B_pct": 12.646709745483317,
+      "delta_sigma_rad": 0.01918,
+      "dilution_vs_S0": 1.0,
+      "nuc_variance_share_pct": 100.0,
+      "sigma_Au_rad": 0.17084,
+      "sigma_p_rad": 0.15166,
+      "stage": "Bare WW partons (S0)"
+    },
+    {
+      "B_pct": 3.8898613463644924,
+      "delta_sigma_rad": 0.010863215781992118,
+      "dilution_vs_S0": 0.5663824703854076,
+      "nuc_variance_share_pct": 29.491273939881903,
+      "sigma_Au_rad": 0.29013321578199214,
+      "sigma_p_rad": 0.27927,
+      "stage": "+ WW Sudakov (S1)"
+    },
+    {
+      "B_pct": 2.9145252816512133,
+      "delta_sigma_rad": 0.009425762792728271,
+      "dilution_vs_S0": 0.4914370590577826,
+      "nuc_variance_share_pct": 21.99098816155096,
+      "sigma_Au_rad": 0.3328322143362929,
+      "sigma_p_rad": 0.3234064515435646,
+      "stage": "+ Jet NP (2 g_Lambda) + 0.04 rad res"
+    },
+    {
+      "B_pct": 2.890009253759682,
+      "delta_sigma_rad": 0.009386602925292302,
+      "dilution_vs_S0": 0.48939535585465593,
+      "nuc_variance_share_pct": 21.803372612907378,
+      "sigma_Au_rad": 0.3341815119063291,
+      "sigma_p_rad": 0.32479490898103686,
+      "stage": "+ Jet NP + 0.04 + 0.03 det res"
+    },
+    {
+      "B_pct": 2.6289481691358585,
+      "delta_sigma_rad": 0.008958378911954413,
+      "dilution_vs_S0": 0.4670687649611268,
+      "nuc_variance_share_pct": 19.8083041311611,
+      "sigma_Au_rad": 0.3497174329369355,
+      "sigma_p_rad": 0.34075905402498113,
+      "stage": "+ Hadron j_T^2=0.18, z=(0.60,0.50)"
+    },
+    {
+      "B_pct": 1.745545606981444,
+      "delta_sigma_rad": 0.007315647713980259,
+      "dilution_vs_S0": 0.38142063159438266,
+      "nuc_variance_share_pct": 13.094802012668032,
+      "sigma_Au_rad": 0.4264194330703046,
+      "sigma_p_rad": 0.41910378535632437,
+      "stage": "+ Hadron j_T^2=0.18, z=(0.40,0.30)"
+    }
+  ],
+  "cpp_reference": {
+    "d_nuc2_S0": "0.00618555000000000000",
+    "gbw_f_Au_1GeV": "0.261571776481619179",
+    "gbw_f_p_1GeV": "0.0196916979059993341",
+    "mv_wm_b1": "-0.0536215505564258308",
+    "mv_wp_b1": "0.305920529524920179",
+    "sig_frag_had_P4_rad": "0.195256241897666360"
+  },
+  "eic_89GeV_Q2_2_pt_sweet_spot_scan": [
+    {
+      "B_analytic_dihadron_pct": 18.439573812468094,
+      "P_T_GeV": 2.0,
+      "P_over_Qs_Au": 2.8610035975355874,
+      "Qs_Au_GeV": 0.6990553950099053,
+      "Qs_p_GeV": 0.42781495408762216,
+      "delta_analytic_rad": 0.11358186046335665,
+      "q_sud_1D_GeV": 0.7359447505745094,
+      "small_x_xg_lt_0p02": true,
+      "valid_perturbative_P_gt_2QsAu": true,
+      "x_g": 0.0026734592334598274
+    },
+    {
+      "B_analytic_dihadron_pct": 16.2304014706121,
+      "P_T_GeV": 2.5,
+      "P_over_Qs_Au": 3.762182199787393,
+      "Qs_Au_GeV": 0.6645079550217635,
+      "Qs_p_GeV": 0.40667226416937563,
+      "delta_analytic_rad": 0.0814486766378976,
+      "q_sud_1D_GeV": 0.7957263073379267,
+      "small_x_xg_lt_0p02": true,
+      "valid_perturbative_P_gt_2QsAu": true,
+      "x_g": 0.004010188850189741
+    },
+    {
+      "B_analytic_dihadron_pct": 14.479227891662275,
+      "P_T_GeV": 3.0,
+      "P_over_Qs_Au": 4.71165572320497,
+      "Qs_Au_GeV": 0.636718847097626,
+      "Qs_p_GeV": 0.3896656063056847,
+      "delta_analytic_rad": 0.06167712711941343,
+      "q_sud_1D_GeV": 0.8481587611405459,
+      "small_x_xg_lt_0p02": true,
+      "valid_perturbative_P_gt_2QsAu": true,
+      "x_g": 0.005643969492859636
+    },
+    {
+      "B_analytic_dihadron_pct": 13.058816077804657,
+      "P_T_GeV": 3.5,
+      "P_over_Qs_Au": 5.702872491593632,
+      "Qs_Au_GeV": 0.613725803121007,
+      "Qs_p_GeV": 0.375594091911532,
+      "delta_analytic_rad": 0.04855412020692357,
+      "q_sud_1D_GeV": 0.8951762036951193,
+      "small_x_xg_lt_0p02": true,
+      "valid_perturbative_P_gt_2QsAu": true,
+      "x_g": 0.007574801161469511
+    },
+    {
+      "B_analytic_dihadron_pct": 11.884124203345666,
+      "P_T_GeV": 4.0,
+      "P_over_Qs_Au": 6.7310424327262455,
+      "Qs_Au_GeV": 0.5942615932046498,
+      "Qs_p_GeV": 0.3636821888904556,
+      "delta_analytic_rad": 0.039352257971854404,
+      "q_sud_1D_GeV": 0.9380062029645646,
+      "small_x_xg_lt_0p02": true,
+      "valid_perturbative_P_gt_2QsAu": true,
+      "x_g": 0.009802683856019368
+    },
+    {
+      "B_analytic_dihadron_pct": 10.055259414577396,
+      "P_T_GeV": 5.0,
+      "P_over_Qs_Au": 8.884323643552628,
+      "Qs_Au_GeV": 0.5627890428809974,
+      "Qs_p_GeV": 0.34442130088666173,
+      "delta_analytic_rad": 0.027543751501068886,
+      "q_sud_1D_GeV": 1.0142014214550679,
+      "small_x_xg_lt_0p02": true,
+      "valid_perturbative_P_gt_2QsAu": true,
+      "x_g": 0.015149602322939023
+    },
+    {
+      "B_analytic_dihadron_pct": 8.697846718652874,
+      "P_T_GeV": 6.0,
+      "P_over_Qs_Au": 11.149995765739218,
+      "Qs_Au_GeV": 0.5381167962804346,
+      "Qs_p_GeV": 0.32932213117564235,
+      "delta_analytic_rad": 0.02047810620857207,
+      "q_sud_1D_GeV": 1.0810297626656225,
+      "small_x_xg_lt_0p02": false,
+      "valid_perturbative_P_gt_2QsAu": true,
+      "x_g": 0.0216847248936186
+    },
+    {
+      "B_analytic_dihadron_pct": 6.81977308289452,
+      "P_T_GeV": 8.0,
+      "P_over_Qs_Au": 15.963267649440244,
+      "Qs_Au_GeV": 0.5011505273032568,
+      "Qs_p_GeV": 0.3066991419559712,
+      "delta_analytic_rad": 0.01272285978455909,
+      "q_sud_1D_GeV": 1.1955457744798745,
+      "small_x_xg_lt_0p02": false,
+      "valid_perturbative_P_gt_2QsAu": true,
+      "x_g": 0.03831958234625753
+    },
+    {
+      "B_analytic_dihadron_pct": 5.584413209882474,
+      "P_T_GeV": 10.0,
+      "P_over_Qs_Au": 21.09150652918506,
+      "Qs_Au_GeV": 0.47412450059755795,
+      "Qs_p_GeV": 0.2901594822139767,
+      "delta_analytic_rad": 0.008739844013360405,
+      "q_sud_1D_GeV": 1.2926611999578586,
+      "small_x_xg_lt_0p02": false,
+      "valid_perturbative_P_gt_2QsAu": true,
+      "x_g": 0.05970725621393615
+    }
+  ],
+  "gbw_exact_e1_checks": [
+    {
+      "QsA_sq_GeV2": 0.225,
+      "c_nuc": 1.0,
+      "f_WW_at_1GeV": 0.019691697905999336,
+      "f_WW_at_2GeV": 9.026860095212133e-09,
+      "j0_hankel_at_1GeV_err": 1.6155871338926322e-27,
+      "m2_eq_half_QsA_sq_err": 0.0,
+      "norm_err": 0.0,
+      "ratio_Au_over_p_at_1GeV": 1.0
+    },
+    {
+      "QsA_sq_GeV2": 0.60075,
+      "c_nuc": 2.67,
+      "f_WW_at_1GeV": 0.26157177648161917,
+      "f_WW_at_2GeV": 0.0005658029371003876,
+      "j0_hankel_at_1GeV_err": 3.2311742677852644e-27,
+      "m2_eq_half_QsA_sq_err": 0.0,
+      "norm_err": 0.0,
+      "ratio_Au_over_p_at_1GeV": 13.283353102930139
+    },
+    {
+      "QsA_sq_GeV2": 0.82125,
+      "c_nuc": 3.65,
+      "f_WW_at_1GeV": 0.3751541283730005,
+      "f_WW_at_2GeV": 0.003255830782739111,
+      "j0_hankel_at_1GeV_err": 6.462348535570529e-27,
+      "m2_eq_half_QsA_sq_err": 0.0,
+      "norm_err": 0.0,
+      "ratio_Au_over_p_at_1GeV": 19.051385521139082
+    },
+    {
+      "QsA_sq_GeV2": 1.3095,
+      "c_nuc": 5.82,
+      "f_WW_at_1GeV": 0.5068783463676546,
+      "f_WW_at_2GeV": 0.018593953553733507,
+      "j0_hankel_at_1GeV_err": 0.0,
+      "m2_eq_half_QsA_sq_err": 0.0,
+      "norm_err": 0.0,
+      "ratio_Au_over_p_at_1GeV": 25.740713105964694
+    }
+  ],
+  "mv_ww_tmd_and_bound": [
+    {
+      "R_Au_over_p": 1.0513030705062483,
+      "f_Au_c2p67": 0.2650053338027642,
+      "f_p": 0.094409439858985,
+      "h_Au_c2p67": 0.01807624092786065,
+      "h_over_f_Au": 0.06821085699850205,
+      "h_over_f_p": 0.14331129751529145,
+      "h_p": 0.013529939323883015,
+      "kT_GeV": 0.5,
+      "mulders_rodrigues_satisfied": true
+    },
+    {
+      "R_Au_over_p": 1.6937923435809925,
+      "f_Au_c2p67": 0.07038171605253465,
+      "f_p": 0.015562824674465412,
+      "h_Au_c2p67": 0.018377366746772067,
+      "h_over_f_Au": 0.2611099555039941,
+      "h_over_f_p": 0.6289705101386632,
+      "h_p": 0.009788557774697086,
+      "kT_GeV": 1.0,
+      "mulders_rodrigues_satisfied": true
+    },
+    {
+      "R_Au_over_p": 1.3106145136166256,
+      "f_Au_c2p67": 0.026611197693410735,
+      "f_p": 0.007604631724731548,
+      "h_Au_c2p67": 0.014467611170803262,
+      "h_over_f_Au": 0.5436662918176592,
+      "h_over_f_p": 0.8406818541963249,
+      "h_p": 0.006393075898827513,
+      "kT_GeV": 1.5,
+      "mulders_rodrigues_satisfied": true
+    },
+    {
+      "R_Au_over_p": 1.1309809574284186,
+      "f_Au_c2p67": 0.014775507838683291,
+      "f_p": 0.004893007287678253,
+      "h_Au_c2p67": 0.010821396308654623,
+      "h_over_f_Au": 0.7323874364794059,
+      "h_over_f_p": 0.904956829882757,
+      "h_p": 0.004427960363650539,
+      "kT_GeV": 2.0,
+      "mulders_rodrigues_satisfied": true
+    },
+    {
+      "R_Au_over_p": 1.0535144964050098,
+      "f_Au_c2p67": 0.007300492634496342,
+      "f_p": 0.002595376630920694,
+      "h_Au_c2p67": 0.006359417250044828,
+      "h_over_f_Au": 0.8710942628714208,
+      "h_over_f_p": 0.9525381898481023,
+      "h_p": 0.002472195357991264,
+      "kT_GeV": 3.0,
+      "mulders_rodrigues_satisfied": true
+    },
+    {
+      "R_Au_over_p": 1.032729555682972,
+      "f_Au_c2p67": 0.004469177849904601,
+      "f_p": 0.0016208012763610509,
+      "h_Au_c2p67": 0.004115994022920942,
+      "h_over_f_Au": 0.9209734231115465,
+      "h_over_f_p": 0.9707011361618547,
+      "h_p": 0.0015733136404562564,
+      "kT_GeV": 4.0,
+      "mulders_rodrigues_satisfied": true
+    }
+  ],
+  "symbolic_proofs": {
+    "frag_variance_angle2": "j_T2*(1/z_1^2 + 1/z_2^2)/(2*P^2)",
+    "frag_variance_q2": "j_T2*(1/z_1^2 + 1/z_2^2)/2",
+    "gbw_G_plus": "Q_s^2",
+    "gbw_linear_pol_identically_zero": true,
+    "mv_G_minus_formula": "-Q_s**2*u*(e_const + 2*u)/(4*(e_const + u)**2)",
+    "mv_G_minus_over_Qs2_u_inf": "-1/2",
+    "mv_G_plus_formula": "Q_s**2*(-u*(3*e_const + 4*u)/(4*(e_const + u)**2) + log(e_const + u))",
+    "pt_monotonicity_proof": "d/dP[(Q^2+4P^2)^lam*(B_s P^{2 beta}+B_f)] > 0 strictly for lam>0, beta>=0, B_f>0 => optimal EIC P_T* is boundary-determined by perturbative, back-to-back, and reconstruction floors",
+    "relative_broadening_series": "eps**3/16 - eps**2/8 + eps/2",
+    "ww_small_G_limit": "N_c/C_F = 9/4"
+  },
+  "theorem": "T2_ww_tmd_variance_dilution_and_optimal_pt",
+  "zheng_1403_2413_table_II_decomposition": [
+    {
+      "marginal_variance_fraction": 0.0625,
+      "rms_ratio_to_full": 0.25,
+      "stage": "intrinsic_kT",
+      "variance_fraction_cumulative": 0.0625
+    },
+    {
+      "marginal_variance_fraction": 0.4559,
+      "rms_ratio_to_full": 0.72,
+      "stage": "after_ISR",
+      "variance_fraction_cumulative": 0.5184
+    },
+    {
+      "marginal_variance_fraction": 0.1377,
+      "rms_ratio_to_full": 0.81,
+      "stage": "after_FSR",
+      "variance_fraction_cumulative": 0.6561
+    },
+    {
+      "marginal_variance_fraction": 0.3439,
+      "rms_ratio_to_full": 1.0,
+      "stage": "full_incl_pTfrag",
+      "variance_fraction_cumulative": 1.0
+    }
+  ]
+}

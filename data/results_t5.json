@@ -1,0 +1,95 @@
+{
+  "cpp_reference": {
+    "iso_gauss_delta_1d": "0.009302436642578429",
+    "iso_gauss_delta_2d": "0.007947379682935391",
+    "iso_gauss_sigma_p_2d": "0.26713937457763776",
+    "slice_over_2d_ratio_tail_pol": "1.316348651292598"
+  },
+  "issue_8032_slice_vs_2d_audit": {
+    "cos2_harmonic_share_of_2d_shift_pct": 12.83,
+    "dihadron_slice_over_2d_ratio": 1.4944,
+    "dijet_R04_2d_3_5_GeV_rad": 0.0046,
+    "dijet_R04_2d_no_cos2_rad": 0.00401,
+    "dijet_R04_equal_slice_no_qcut_rad": 0.00779,
+    "dijet_R04_equal_slice_qmax3p4_rad": 0.00727,
+    "dijet_R04_slice_over_2d_ratio": 1.6935,
+    "dijet_R04_slice_qcut_over_2d_ratio": 1.5804,
+    "fiducial_total_grid_rows": 724,
+    "fiducial_withheld_negative_rows": 3,
+    "note": "Decomposes the 1.69x slice-to-2D gap into (i) missing q_max=0.85P cutoff, (ii) 1D dq vs 2D q dq dtheta measure + tail/cut weighting, and (iii) cos(2 theta)=-1 lock (plus fixed hard scale P vs P cos(a/2))."
+  },
+  "polar_vs_slice_study": [
+    {
+      "case": "Pure isotropic Gaussian (no pol, no tail)",
+      "delta_1d_slice": 0.009302436642578429,
+      "delta_2d_h025": 0.007947379682935391,
+      "delta_2d_h050_wide": 0.008037499215807318,
+      "sigma_p_1d_slice": 0.2791914211069189,
+      "sigma_p_2d_h025": 0.26713937457763776,
+      "slice_over_2d_delta_ratio": 1.170503614235597
+    },
+    {
+      "case": "Isotropic Gaussian + 15% wide tail",
+      "delta_1d_slice": 0.009022215943246332,
+      "delta_2d_h025": 0.007424677201176161,
+      "delta_2d_h050_wide": 0.007245392186605525,
+      "sigma_p_1d_slice": 0.2814404073261581,
+      "sigma_p_2d_h025": 0.2708913826241003,
+      "slice_over_2d_delta_ratio": 1.2151660871959662
+    },
+    {
+      "case": "Gaussian + positive cos(2th) rho2=+0.15",
+      "delta_1d_slice": 0.009302436642578429,
+      "delta_2d_h025": 0.007285660439546842,
+      "delta_2d_h050_wide": 0.007489601164594933,
+      "sigma_p_1d_slice": 0.2791914211069189,
+      "sigma_p_2d_h025": 0.24602681260764284,
+      "slice_over_2d_delta_ratio": 1.2768144658628955
+    },
+    {
+      "case": "Gaussian + negative cos(2th) rho2=-0.15",
+      "delta_1d_slice": 0.009302436642578429,
+      "delta_2d_h025": 0.008461180396582616,
+      "delta_2d_h050_wide": 0.008550601983821852,
+      "sigma_p_1d_slice": 0.2791914211069189,
+      "sigma_p_2d_h025": 0.28611087787339123,
+      "slice_over_2d_delta_ratio": 1.0994254000701353
+    },
+    {
+      "case": "Gaussian + tail + rho2=+0.15",
+      "delta_1d_slice": 0.009022215943246332,
+      "delta_2d_h025": 0.006853971350513333,
+      "delta_2d_h050_wide": 0.006745380174921943,
+      "sigma_p_1d_slice": 0.2814404073261581,
+      "sigma_p_2d_h025": 0.24915841862949462,
+      "slice_over_2d_delta_ratio": 1.316348651292598
+    }
+  ],
+  "positivity_examples": [
+    {
+      "min_density_over_F0": 0.7,
+      "positive_everywhere": true,
+      "rho2": 0.15
+    },
+    {
+      "min_density_over_F0": 0.0,
+      "positive_everywhere": true,
+      "rho2": 0.5
+    },
+    {
+      "min_density_over_F0": -0.0012,
+      "positive_everywhere": false,
+      "rho2": 0.5006
+    }
+  ],
+  "symbolic_proofs": {
+    "exact_angle_cross_minus_dot": "sin(a) ~ P*q*|sin(theta)|, cos(a) ~ P^2 - q^2/4",
+    "jacobian_det_abs": 1,
+    "polarized_const_rho2_2d_variance": "sigma**2*(1 - rho2)/P**2",
+    "polarized_q2_1d_slice_variance": "sigma**2*(6*r_pol - 1)/(P**2*(2*r_pol - 1))",
+    "polarized_q2_2d_variance": "sigma**2*(1 - 4*r_pol)/P**2",
+    "positivity_iff": "|2 * F_2(q)| <= F_0(q) (endpoint check at cos(2*theta) = +/-1 is both necessary and sufficient)",
+    "unpolarized_gaussian_2d_eq_1d_no_cut": true
+  },
+  "theorem": "T5_pair_imbalance_jacobian_slice_bias_and_positivity"
+}

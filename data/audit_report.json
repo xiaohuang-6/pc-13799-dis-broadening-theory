@@ -1,0 +1,242 @@
+{
+  "audit": "dynamic_primary_source_audit_PC-13799",
+  "checked_by_calculation": [
+    {
+      "computed": 1.273616,
+      "flagged": false,
+      "id": "AUD-01a",
+      "item": "c_fid(Delta_eta=1)",
+      "mode": "checked_by_calculation",
+      "note": "Matches Eq. (S11) to published rounding (3 sig figs).",
+      "rel_diff_pct": 0.2847,
+      "reported": 1.27,
+      "source": "arXiv:2609.02280v1 Eq. (S11)"
+    },
+    {
+      "computed": -0.431324,
+      "flagged": false,
+      "id": "AUD-01b",
+      "item": "c_fid(Delta_eta=2)",
+      "mode": "checked_by_calculation",
+      "note": "Matches Eq. (S11) to published rounding (3 sig figs).",
+      "rel_diff_pct": 0.0752,
+      "reported": -0.431,
+      "source": "arXiv:2609.02280v1 Eq. (S11)"
+    },
+    {
+      "computed": -1.725427,
+      "flagged": false,
+      "id": "AUD-01c",
+      "item": "c_fid(Delta_eta=3)",
+      "mode": "checked_by_calculation",
+      "note": "Matches Eq. (S11) to published rounding (3 sig figs).",
+      "rel_diff_pct": 0.2643,
+      "reported": -1.73,
+      "source": "arXiv:2609.02280v1 Eq. (S11)"
+    },
+    {
+      "computed": 4160.262,
+      "flagged": true,
+      "id": "AUD-02",
+      "item": "Sign of Gaussian exponent exp(+/- Q_h^2 b^2 / 12) at b=10 GeV^-1, Q_h=1 GeV",
+      "mode": "checked_by_calculation",
+      "note": "Printed sign in Eq. (S5) lacks a minus sign (visually confirmed on arXiv:2609.02280v1 PDF p. 7); divergent for Hankel transform unless negative sign exp(-Q_h^2 b^2 / 12) is restored.",
+      "rel_diff_pct": null,
+      "reported": "exp(+Q_h^2 b^2 / 12) printed (vs convergent exp(-Q_h^2 b^2 / 12) = 2.404e-04)",
+      "source": "arXiv:2609.02280v1 Supplemental Material Eq. (S5)"
+    },
+    {
+      "computed": 0.8919,
+      "flagged": true,
+      "id": "AUD-03",
+      "item": "Negative-kernel fraction of ln(mu) range [mu_b, P_T] at b=5 GeV^-1, Delta_eta=3",
+      "mode": "checked_by_calculation",
+      "note": "At EIC P=4, Q^2=4, c_fid(3)=-1.7254 forces the Sudakov integrand negative across most of [mu_b, P_T], explaining why Issue #8032 observed weak Sudakov suppression and 3 negative-density rows.",
+      "rel_diff_pct": null,
+      "reported": 0.4401,
+      "source": "arXiv:2609.02280v1 Eq. (7) & Issue #8032 Sec. 3.4"
+    },
+    {
+      "computed": 0.8542,
+      "flagged": true,
+      "id": "AUD-04",
+      "item": "De-truncated xi_true = 0.3*pi / sigma_true at 20x25000 GeV (sigma_obs=0.518 -> sigma_true=1.103 rad) vs Theorem 1 xi*",
+      "mode": "checked_by_calculation",
+      "note": "sigma_obs=0.518 rad is 95.2% of the uniform ceiling 0.3*pi/sqrt(3)=0.5441 rad, de-truncating to sigma_true=1.103 rad (xi_true=0.8542 < xi*=1.3688, D_win=0.0994 => 10x truncation dilution!). CGC-py properly normalizes on [0.7pi,1.3pi], avoiding reversal.",
+      "rel_diff_pct": 37.59,
+      "reported": 1.3688,
+      "source": "arXiv:2609.03434v2 Sec. 5.3 / Fig. 7"
+    },
+    {
+      "computed": 0.000581,
+      "flagged": false,
+      "id": "AUD-05a",
+      "item": "x_B at sqrt(s)=90 GeV, Q^2=4, y=0.85",
+      "mode": "checked_by_calculation",
+      "note": "Exact leading-power x_B = Q^2/(y*s).",
+      "rel_diff_pct": 0.0,
+      "reported": 0.000581,
+      "source": "Issue #8032 (PC-13799) Sec. 1"
+    },
+    {
+      "computed": 0.009877,
+      "flagged": false,
+      "id": "AUD-05b",
+      "item": "x_g at sqrt(s)=90 GeV, Q^2=4, P=4, y=0.85",
+      "mode": "checked_by_calculation",
+      "note": "Exact leading-power x_g = (Q^2 + 4 P^2)/(y*s); ignores O(q^2/(ys)).",
+      "rel_diff_pct": 0.0304,
+      "reported": 0.00988,
+      "source": "Issue #8032 (PC-13799) Sec. 1"
+    },
+    {
+      "computed": 0.0101,
+      "flagged": false,
+      "id": "AUD-05c",
+      "item": "x_g at EIC gold endpoint sqrt(s)=89 GeV, Q^2=4, P=4, y=0.85",
+      "mode": "checked_by_calculation",
+      "note": "Exceeds 0.01 threshold at exact 89 GeV endpoint; shifting to P=3, Q^2=2 gives x_g=0.00564.",
+      "rel_diff_pct": 0.0,
+      "reported": 0.0101,
+      "source": "Issue #8032 (PC-13799) Sec. 3.4"
+    },
+    {
+      "computed": 1.2,
+      "flagged": true,
+      "id": "AUD-06",
+      "item": "WS min-bias / plug-in (c=2.67) broadening ratio (0.00552 / 0.00460)",
+      "mode": "checked_by_calculation",
+      "note": "Flagged intentionally: optical Glauber averaging shifts the dijet broadening +20.0% above single mean-exponent plug-in c=2.67, explained by Theorem 4 Jensen concavity of 1 - exp(-(N_c/C_F) c Gamma_p).",
+      "rel_diff_pct": 20.0,
+      "reported": 1.0,
+      "source": "Issue #8032 Sec. 3.4 vs Theorem 4"
+    },
+    {
+      "computed": 1.0,
+      "flagged": false,
+      "id": "AUD-07",
+      "item": "Sum of marginal variance fractions (0.25^2 + diff^2 = 1.00^2)",
+      "mode": "checked_by_calculation",
+      "note": "ISR accounts for 45.6% marginal variance, FSR 13.8%, pT_frag 34.4%, intrinsic kT only 6.25% (assuming quadrature additivity).",
+      "rel_diff_pct": 0.0,
+      "reported": 1.0,
+      "source": "arXiv:1403.2413v3 Table II"
+    },
+    {
+      "computed": 0.00302,
+      "flagged": true,
+      "id": "AUD-08",
+      "item": "6-seed leading-hadron mean and empirical SD vs seed-230 quoted SE (0.00225 rad)",
+      "mode": "checked_by_calculation",
+      "note": "Pooled 6-seed mean = +0.00363 +/- 0.00123 rad (vs single seed 230: +0.00597 +/- 0.00225 rad); empirical SD across seeds is 1.35x larger than seed-230 linearized SE (note also seed-230 was 1.64x above the 6-seed mean).",
+      "rel_diff_pct": 34.15,
+      "reported": 0.00225,
+      "source": "Issue #8032 revision-2 review comment (2026-12-27)"
+    },
+    {
+      "computed": 0.973877,
+      "flagged": false,
+      "id": "AUD-09",
+      "item": "Task 0 (cut=0.6) exact sampled-(u,v) unnorm reversal frac vs Theorem 1 exact integral",
+      "mode": "checked_by_calculation",
+      "note": "Exact agreement (MC observed=0.94519 due to small-v boundary noise; 100% match for >5-sigma rows), while conditional variance increases in 32,768/32,768 rows.",
+      "rel_diff_pct": 0.0235,
+      "reported": 0.974106,
+      "source": "Legacy HPC pivot archive (jobs/PC-13799/results_{0..3}.json)"
+    },
+    {
+      "computed": 0.75,
+      "flagged": true,
+      "id": "AUD-10",
+      "item": "Difference in -2*beta_0 coefficient (nf=3 vs nf=5)",
+      "mode": "checked_by_calculation",
+      "note": "Flagged intentionally: nf=5 (11/12 - 5/18 = 0.6389) vs nf=3 (11/12 - 3/18 = 0.7500) shifts -2*beta_0 by -2/9 = -0.2222 in the Sudakov bracket (plus running alpha_s slope difference; charm/bottom thresholds sit near P=4 GeV).",
+      "rel_diff_pct": 17.3913,
+      "reported": 0.638889,
+      "source": "arXiv:2609.02280v1 Eq. (7) vs Issue #8032 Sec. 3.1"
+    },
+    {
+      "computed": 2.67,
+      "flagged": true,
+      "id": "AUD-11",
+      "item": "Nuclear scaling factor Q_{s0,Au}^2/Q_{s0,p}^2 = 2.67 vs CGC-py S_perp ratio 2.57",
+      "mode": "checked_by_calculation",
+      "note": "3.89% difference between c=2.67 (arXiv:2512.21466v2 p. 6, +/-20% nuclear-scale uncertainty) and 2.57 (arXiv:2609.03434v2 Eq. 33); note c_Au=2.50..2.67 shifts dijet Delta_sigma by ~10% (#8032 Sec. 3.4).",
+      "rel_diff_pct": 3.8911,
+      "reported": 2.57,
+      "source": "arXiv:2512.21466v2 p. 6 & arXiv:2609.03434v2 Eq. (33)"
+    },
+    {
+      "computed": 1.6935,
+      "flagged": true,
+      "id": "AUD-12",
+      "item": "Equal-p_T slice / full 2D [3,5] GeV dijet R=0.4 shift ratio",
+      "mode": "checked_by_calculation",
+      "note": "Flagged intentionally: equal-p_T slice overstates the integrated 2D shift by 1.693x (1.580x even after imposing q_max=3.4 GeV).",
+      "rel_diff_pct": 69.35,
+      "reported": 1.0,
+      "source": "Issue #8032 Sec. 3.2 vs Sec. 3.3"
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "scope": "Card source 1 (posed): RHIC 200 GeV di-pi0 PYTHIA-6 study; IS shower & pT_frag=0.4 GeV dominate over kT=0.5->1.0 GeV.",
+      "source": "arXiv:2503.08447v1 (DOI 10.1103/7jxl-8pzn, PRD 112, 034034, 2025)"
+    },
+    {
+      "scope": "Card source 2 (posed): Precision QCD with the EIC community whitepaper.",
+      "source": "arXiv:2604.04765v1 (INT-PUB-26-011, 6 Apr 2026)"
+    },
+    {
+      "scope": "Card source 3 (progress): Complete NLO back-to-back inclusive dijets in small-x DIS.",
+      "source": "arXiv:2308.00022v2 (PRL 132, 081902, 2024)"
+    },
+    {
+      "scope": "Companion NLO Sudakov suppression & gluon saturation paper for DIS dijets.",
+      "source": "arXiv:2208.13872v2 (JHEP 11 (2022) 169)"
+    },
+    {
+      "scope": "Dihadron correlations in small-x DIS at NLO with TMD fragmentation.",
+      "source": "arXiv:2405.19404v1 (INT-PUB-24-022, 29 May 2024)"
+    },
+    {
+      "scope": "Settled 1: STAR p+Au vs p+p forward di-pi0 and FoCal 5.36 TeV predictions; p. 6 PDF confirms Q_{s0,p}^2=0.168 GeV^2, Q_{s0,Au}^2/Q_{s0,p}^2=2.67 (+/-20%), Q_{s0,Pb}^2/Q_{s0,p}^2=2.75, Lambda_IR=0.241 GeV, g_1=0.212, g_2=0.84, Q_0^2=2.4 GeV^2; p. 10 confirms k_perp/Q_s ~ 1-1.5 (STAR) vs 5-6 (FoCal) and width ratio near unity.",
+      "source": "arXiv:2512.21466v2 (PLB 879 (2026) 140599, 24 Nov 2026)"
+    },
+    {
+      "scope": "Card source 4 / Settled 2: PB-TMD + Pythia 8 generator; Sec. 5.3 & Figs. 7-8 matched ep vs eAu dihadron RMS widths (v2 updated 3 Dec 2026).",
+      "source": "arXiv:2609.03434v2 (CGC-py, 3 Dec 2026)"
+    },
+    {
+      "scope": "Card source 5/6 / Settled 3: eHIJING + 4 hadronization models; Fig. 4 leading-hadron dilution; Eq. (4) global recoil C_T; Bayesian unfolding D_TV=0.068-0.073.",
+      "source": "arXiv:2609.04964v1 (Ke et al., 4 Sep 2026)"
+    },
+    {
+      "scope": "Card source 7 (survey): Review of small-x TMD parton distributions.",
+      "source": "arXiv:2610.26004v1 (Caucal & Salazar, 19 Oct 2026)"
+    },
+    {
+      "scope": "Recoil geometry unmasking gluon saturation in forward Z^0 production.",
+      "source": "arXiv:2609.02356v1 (Li, Shao, Wei & Zhou, 2 Sep 2026)"
+    },
+    {
+      "scope": "Twist-3 quark TMDs in next-to-eikonal back-to-back DIS dijets.",
+      "source": "arXiv:2611.04724v1 (Altinoluk, Beuf & Czajka, 3 Nov 2026)"
+    },
+    {
+      "scope": "Arbitrary-x DIS back-to-back dijets: gluon TMDs to twist-3.",
+      "source": "arXiv:2602.15137v2 (Mukherjee et al., 22 Aug 2026)"
+    },
+    {
+      "scope": "Arbitrary-x DIS back-to-back dijets: quark TMDs to twist-3.",
+      "source": "arXiv:2607.12268v1 (Mukherjee et al., 14 Jul 2026)"
+    },
+    {
+      "scope": "Prompt photon-jet correlations in small-x e+A DIS.",
+      "source": "arXiv:2008.04372v1 (JHEP 01 (2021) 052)"
+    }
+  ],
+  "n_calculated_checks": 16,
+  "n_flagged": 8,
+  "n_manual_reading_only": 14
+}

@@ -1,0 +1,22 @@
+# Work & Bug-Catch Log · PC-13799
+
+- **2026-12-29 (duplicate & literature audit):** Queried `OpenRSI-Foundation/physics-commons` (`--state all`) and discovered accepted partial result `#8032` (`Schuture`, closed 2026-12-27, `type:solution, no-checker, accepted`). Read `#8032`'s full body, both review comments, revision-2 6-seed leading-hadron check, and `solution.md` to guarantee strict orthogonality and explicit attribution under `Earlier submissions this builds on`.
+- **2026-12-29 (primary sources & visual PDF inspection):** Fetched all 7 card sources + 3 `settled` papers + 2026 arXiv literature (15 PDFs, 11 arXiv HTMLs, Crossref DOI verification `10.1103/7jxl-8pzn` for `2503.08447`, `10.1103/PhysRevD.89.074037` for `1403.2413`). Visually inspected rendered PNGs of:
+  - `arXiv:2609.02280v1` PDF pp. 7–8 (Eqs. (S5)–(S13)) — **caught confirmed missing minus sign typo** in printed Eq. (S5) $\exp(+Q_h^2 b^2/12)$;
+  - `arXiv:2609.03434v2` PDF pp. 10, 15–17, 20 (Eq. (3.11), Figs. 5–8) — read exact Fig. 8 legend values `0.430->0.463`, `0.467->0.488`, `0.518->0.534` rad;
+  - `arXiv:2609.04964v1` PDF pp. 3–4 (Figs. 3–5, Eq. (4));
+  - `arXiv:1403.2413v3` PDF p. 9 (Table II: away-side `0.25, 0.72, 0.81, 1.00`);
+  - `arXiv:2503.08447v1` PDF p. 4 (Fig. 2);
+  - `arXiv:2512.21466v2` PDF pp. 6, 10 (confirming $Q_{s0,\mathrm{Au}}^2 = 2.67\,Q_{s0,p}^2$ with $\pm 20\%$ uncertainty, $Q_{s0,p}^2=0.168\,\mathrm{GeV}^2$, $\Lambda_{\mathrm{IR}}=0.241\,\mathrm{GeV}$, $g_2=0.84$, $Q_0^2=2.4\,\mathrm{GeV}^2$).
+- **2026-12-29 (legacy pivot audit):** Audited read-only exploratory MC archive (`32,768` rows × `131,072` draws = `4,294,967,296` draws) and diagnosed `ratio < 1` in `12,949/32,768` rows as exact unnormalized truncated second-moment sign reversal (not a bug: `paired_pull_rms_z` = `0.9926–1.0121`, `25,314/25,314` $>5\sigma$ exact sign match, `32,768/32,768` conditional variance $>1$).
+- **2026-12-29 (bugs caught & fixed during proof construction):**
+  1. `prove_theorem_1.py`: Mental estimate `xi* ~ 1.855` replaced by certified 100-dps Arb root **`1.368756727466978...`**; `eta(xi)` $\xi^4$ coefficient fixed from `-1/45` to `-2/45`; `arb_detruncate` ball widened (`DPS=100`, `eps=1e-60`) after `sigma_obs=0.518` (`95.2%` of ceiling) returned radius `4e-58` at `DPS=80`.
+  2. `prove_theorem_2.py`: SymPy caught swapped constants in hand-derived regularized MV derivatives (`u(4u+3e)` and `-u(2u+e)`, limit `-1/2` not `-1/4`, fixed in both Python and `cross_check.cpp`); fixed GBW second moment from `QsA_sq` to exact `QsA_sq/2` (fixed in both T2 and T4); replaced slow `quadosc` in `mv_ww_hankel_fast` with deterministic Euler-accelerated 16-pt GL Bessel-zero sum (<0.5s total).
+  3. `prove_theorem_3.py`: Fixed SymPy `.rewrite(sp.exp)` hang on `sp.limit` with exact derivative-zero + 150-digit check (`diff=0`, Arb `<1e-75`).
+  4. `prove_theorem_4.py` & `cross_check.cpp`: Expanded Woods–Saxon cutoff `b_max: 12 -> 16 fm`, documented $O(\Delta b^2)$ Euler–Maclaurin midpoint error (`5.1e-5` at `n_b=120`), and caught IEEE-754 midpoint straddle at `b=3.0` (`n_b=120 -> 128` places `b=3.0` on exact bin edge `24*0.125=3.0`), yielding `mean_c_central_ble3 = 3.649271` matching `#8032` (`3.649`) to `0.007%`.
+  5. `audit_legacy_pivot.py`: Separated exact sampled-$(u,v)$ reversal rate (`0.9739` vs `0.9741` box integral at `c=0.6`) from small-$v$ MC noise (`0.9452`), asserting `100%` exact sign match on all $>5\sigma$ rows (`25,314/25,314`).
+  6. `audit_primary_sources.py`: Updated `AUD-04` to evaluate de-truncated `xi_true = 0.8542 < xi* = 1.3688` (rather than naive `1.8195`) and updated `AUD-02` to record visual confirmation on PDF p. 7.
+  7. `extract_pdf2.slurm`: Ghostscript 9.52 `-dSAFER` rejected `runpdfbegin` without `--permit-file-read`; switched directly to `gs -dNOPAUSE -dBATCH -dSAFER -sDEVICE=txtwrite|png16m`.
+- **2026-12-29 (Slurm compute & verification):**
+  - PDF/PNG extraction: `64139324` (`RC=0`, packed in `64139589`).
+  - Theorem & audit generation: `64139431` (caught T1 `eta` coeff), `64143065` (caught T1 `0.518` Arb ball), `64143880` (`T1` done; caught T2 `m2`), `64144061` (`T2`, `T3` done; caught T4 `b_max`), `64144250` (`T4`, `T5`, `T6`, pivot, audit done; caught `b=3.0` straddle), `64144518` (`pc13799-t4c`, packed in `64144534`, `RC=0`: `T4` `n_b=128` + `audit` + `C++17` all PASS: `T1=2.22e-16`, `T2=3.33e-16`, `T3=3.86e-16`, `T4=1.05e-14`, `T5=2.51e-08`, `T6=2.22e-16`).

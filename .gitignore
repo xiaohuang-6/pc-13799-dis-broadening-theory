@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.o
+src/cross_check
+*.pdf
+*.tex
+*.bib
+*.tar.gz
+*.dat
+*.info

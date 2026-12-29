@@ -1,0 +1,338 @@
+{
+  "channel_significance_and_luminosity": [
+    {
+      "B_obs_pct": 1.816,
+      "L_fb_inv_5sig_at_10pb": 6.501,
+      "L_fb_inv_5sig_at_1pb": 65.01,
+      "N_each_3sig_stat_only": 23403,
+      "N_each_5sig_dsys_0p2pct": 93287,
+      "N_each_5sig_dsys_0p5pct": null,
+      "N_each_5sig_stat_only": 65006,
+      "c_stat_N_VarB": 0.42885,
+      "channel": "Issue #8032 S3 dijet R=0.4 (min-bias)",
+      "delta_obs_rad": 0.00616,
+      "max_delta_sys_pct_for_3sig": 0.605,
+      "max_delta_sys_pct_for_5sig": 0.363,
+      "sigma_p_obs": 0.33917,
+      "xi_true": 2.6986
+    },
+    {
+      "B_obs_pct": 1.669,
+      "L_fb_inv_5sig_at_10pb": 7.332,
+      "L_fb_inv_5sig_at_1pb": 73.32,
+      "N_each_3sig_stat_only": 26395,
+      "N_each_5sig_dsys_0p2pct": 114357,
+      "N_each_5sig_dsys_0p5pct": null,
+      "N_each_5sig_stat_only": 73317,
+      "c_stat_N_VarB": 0.40859,
+      "channel": "Issue #8032 S3 leading hadrons (min-bias)",
+      "delta_obs_rad": 0.00597,
+      "max_delta_sys_pct_for_3sig": 0.556,
+      "max_delta_sys_pct_for_5sig": 0.334,
+      "sigma_p_obs": 0.35764,
+      "xi_true": 2.521
+    },
+    {
+      "B_obs_pct": 2.775,
+      "L_fb_inv_5sig_at_10pb": 2.691,
+      "L_fb_inv_5sig_at_1pb": 26.91,
+      "N_each_3sig_stat_only": 9689,
+      "N_each_5sig_dsys_0p2pct": 30932,
+      "N_each_5sig_dsys_0p5pct": 143036,
+      "N_each_5sig_stat_only": 26914,
+      "c_stat_N_VarB": 0.41439,
+      "channel": "Issue #8032 S3 fiducial d_eta=3 (min-bias)",
+      "delta_obs_rad": 0.00978,
+      "max_delta_sys_pct_for_3sig": 0.925,
+      "max_delta_sys_pct_for_5sig": 0.555,
+      "sigma_p_obs": 0.35248,
+      "xi_true": 2.5699
+    },
+    {
+      "B_obs_pct": 4.389,
+      "L_fb_inv_5sig_at_10pb": 1.071,
+      "L_fb_inv_5sig_at_1pb": 10.71,
+      "N_each_3sig_stat_only": 3856,
+      "N_each_5sig_dsys_0p2pct": 11295,
+      "N_each_5sig_dsys_0p5pct": 15851,
+      "N_each_5sig_stat_only": 10709,
+      "c_stat_N_VarB": 0.41266,
+      "channel": "Issue #8032 WS central b<=3 fm fiducial",
+      "delta_obs_rad": 0.01554,
+      "max_delta_sys_pct_for_3sig": 1.463,
+      "max_delta_sys_pct_for_5sig": 0.878,
+      "sigma_p_obs": 0.35403,
+      "xi_true": 2.5552
+    },
+    {
+      "B_obs_pct": 4.522,
+      "L_fb_inv_5sig_at_10pb": 0.965,
+      "L_fb_inv_5sig_at_1pb": 9.65,
+      "N_each_3sig_stat_only": 3473,
+      "N_each_5sig_dsys_0p2pct": 10142,
+      "N_each_5sig_dsys_0p5pct": 13892,
+      "N_each_5sig_stat_only": 9646,
+      "c_stat_N_VarB": 0.39439,
+      "channel": "Issue #8032 lowPT3 (P=3, Q2=2) fiducial",
+      "delta_obs_rad": 0.01673,
+      "max_delta_sys_pct_for_3sig": 1.507,
+      "max_delta_sys_pct_for_5sig": 0.904,
+      "sigma_p_obs": 0.37,
+      "xi_true": 2.4057
+    },
+    {
+      "B_obs_pct": 1.007,
+      "L_fb_inv_5sig_at_10pb": 20.163,
+      "L_fb_inv_5sig_at_1pb": 201.63,
+      "N_each_3sig_stat_only": 72586,
+      "N_each_5sig_dsys_0p2pct": 15428842,
+      "N_each_5sig_dsys_0p5pct": null,
+      "N_each_5sig_stat_only": 201627,
+      "c_stat_N_VarB": 0.40859,
+      "channel": "Issue #8032 pooled 6-seed leading hadrons (rev2)",
+      "delta_obs_rad": 0.0036,
+      "max_delta_sys_pct_for_3sig": 0.336,
+      "max_delta_sys_pct_for_5sig": 0.201,
+      "sigma_p_obs": 0.35764,
+      "xi_true": 2.521
+    },
+    {
+      "B_obs_pct": 1.396,
+      "L_fb_inv_5sig_at_10pb": 11.277,
+      "L_fb_inv_5sig_at_1pb": 112.77,
+      "N_each_3sig_stat_only": 40598,
+      "N_each_5sig_dsys_0p2pct": 231630,
+      "N_each_5sig_dsys_0p5pct": null,
+      "N_each_5sig_stat_only": 112771,
+      "c_stat_N_VarB": 0.43953,
+      "channel": "Analytic 2D [3,5] GeV dijet R=0.4 (#8032)",
+      "delta_obs_rad": 0.00459,
+      "max_delta_sys_pct_for_3sig": 0.465,
+      "max_delta_sys_pct_for_5sig": 0.279,
+      "sigma_p_obs": 0.3288,
+      "xi_true": 2.8022
+    },
+    {
+      "B_obs_pct": 3.842,
+      "L_fb_inv_5sig_at_10pb": 1.667,
+      "L_fb_inv_5sig_at_1pb": 16.66,
+      "N_each_3sig_stat_only": 6000,
+      "N_each_5sig_dsys_0p2pct": 17876,
+      "N_each_5sig_dsys_0p5pct": 28903,
+      "N_each_5sig_stat_only": 16665,
+      "c_stat_N_VarB": 0.49199,
+      "channel": "Analytic 2D [3,5] GeV fiducial d_eta=3 (#8032)",
+      "delta_obs_rad": 0.00972,
+      "max_delta_sys_pct_for_3sig": 1.281,
+      "max_delta_sys_pct_for_5sig": 0.768,
+      "sigma_p_obs": 0.25299,
+      "xi_true": 3.7199
+    }
+  ],
+  "cpp_reference": {
+    "dijet_S3_N_5sig_stat": 65006,
+    "eff_vs_untrunc_at_xi2p5": "0.674366591653581048",
+    "fiducial_S3_N_5sig_stat": 26914,
+    "sigma2_I1_at_xi2": "0.817513520030328261",
+    "sigma2_I1_at_xi3": "1.73265832703896378"
+  },
+  "detector_angular_dilution_sigma_p_0p34": [
+    {
+      "B_loss_pct": 0.0,
+      "B_retention_factor": 1.0,
+      "N_5sig_multiplier": 1.0,
+      "sigma_det_rad": 0.0
+    },
+    {
+      "B_loss_pct": 0.08643042350907519,
+      "B_retention_factor": 0.9991356957649092,
+      "N_5sig_multiplier": 1.0017308521210235,
+      "sigma_det_rad": 0.01
+    },
+    {
+      "B_loss_pct": 0.3448275862068966,
+      "B_retention_factor": 0.996551724137931,
+      "N_5sig_multiplier": 1.0069323882616348,
+      "sigma_det_rad": 0.02
+    },
+    {
+      "B_loss_pct": 0.7725321888412017,
+      "B_retention_factor": 0.992274678111588,
+      "N_5sig_multiplier": 1.0156315477544569,
+      "sigma_det_rad": 0.03
+    },
+    {
+      "B_loss_pct": 2.116850127011008,
+      "B_retention_factor": 0.97883149872989,
+      "N_5sig_multiplier": 1.0437202919026352,
+      "sigma_det_rad": 0.05
+    },
+    {
+      "B_loss_pct": 5.245901639344262,
+      "B_retention_factor": 0.9475409836065574,
+      "N_5sig_multiplier": 1.1137917409992697,
+      "sigma_det_rad": 0.08
+    },
+    {
+      "B_loss_pct": 11.076923076923077,
+      "B_retention_factor": 0.8892307692307693,
+      "N_5sig_multiplier": 1.2646520036876954,
+      "sigma_det_rad": 0.12
+    }
+  ],
+  "eddington_pT_migration_table": [
+    {
+      "eddington_yield_inflation_factor": 1.0202,
+      "effective_mean_downward_pT_shift_GeV": 0.04,
+      "rel_pT_res_at_4GeV": 0.05,
+      "sigma_pT_GeV": 0.2,
+      "spectral_slope_alpha_GeV_inv": 1.0
+    },
+    {
+      "eddington_yield_inflation_factor": 1.046,
+      "effective_mean_downward_pT_shift_GeV": 0.06,
+      "rel_pT_res_at_4GeV": 0.05,
+      "sigma_pT_GeV": 0.2,
+      "spectral_slope_alpha_GeV_inv": 1.5
+    },
+    {
+      "eddington_yield_inflation_factor": 1.0833,
+      "effective_mean_downward_pT_shift_GeV": 0.16,
+      "rel_pT_res_at_4GeV": 0.1,
+      "sigma_pT_GeV": 0.4,
+      "spectral_slope_alpha_GeV_inv": 1.0
+    },
+    {
+      "eddington_yield_inflation_factor": 1.1972,
+      "effective_mean_downward_pT_shift_GeV": 0.24,
+      "rel_pT_res_at_4GeV": 0.1,
+      "sigma_pT_GeV": 0.4,
+      "spectral_slope_alpha_GeV_inv": 1.5
+    },
+    {
+      "eddington_yield_inflation_factor": 1.1972,
+      "effective_mean_downward_pT_shift_GeV": 0.36,
+      "rel_pT_res_at_4GeV": 0.15,
+      "sigma_pT_GeV": 0.6,
+      "spectral_slope_alpha_GeV_inv": 1.0
+    },
+    {
+      "eddington_yield_inflation_factor": 1.4993,
+      "effective_mean_downward_pT_shift_GeV": 0.54,
+      "rel_pT_res_at_4GeV": 0.15,
+      "sigma_pT_GeV": 0.6,
+      "spectral_slope_alpha_GeV_inv": 1.5
+    },
+    {
+      "eddington_yield_inflation_factor": 1.3771,
+      "effective_mean_downward_pT_shift_GeV": 0.64,
+      "rel_pT_res_at_4GeV": 0.2,
+      "sigma_pT_GeV": 0.8,
+      "spectral_slope_alpha_GeV_inv": 1.0
+    },
+    {
+      "eddington_yield_inflation_factor": 2.0544,
+      "effective_mean_downward_pT_shift_GeV": 0.96,
+      "rel_pT_res_at_4GeV": 0.2,
+      "sigma_pT_GeV": 0.8,
+      "spectral_slope_alpha_GeV_inv": 1.5
+    },
+    {
+      "eddington_yield_inflation_factor": 1.662,
+      "effective_mean_downward_pT_shift_GeV": 1.016,
+      "rel_pT_res_at_4GeV": 0.252,
+      "sigma_pT_GeV": 1.008,
+      "spectral_slope_alpha_GeV_inv": 1.0
+    },
+    {
+      "eddington_yield_inflation_factor": 3.1364,
+      "effective_mean_downward_pT_shift_GeV": 1.524,
+      "rel_pT_res_at_4GeV": 0.252,
+      "sigma_pT_GeV": 1.008,
+      "spectral_slope_alpha_GeV_inv": 1.5
+    }
+  ],
+  "fisher_efficiency_table": [
+    {
+      "ARE_RMS_vs_CRLB": 1.0,
+      "N_penalty_factor_vs_untrunc": 368.9941170656314,
+      "efficiency_vs_untruncated": 0.0027100703066822453,
+      "sigma2_I1": 0.005420140613364491,
+      "xi": 0.5
+    },
+    {
+      "ARE_RMS_vs_CRLB": 1.0,
+      "N_penalty_factor_vs_untrunc": 25.079452242437274,
+      "efficiency_vs_untruncated": 0.03987327914235251,
+      "sigma2_I1": 0.07974655828470502,
+      "xi": 1.0
+    },
+    {
+      "ARE_RMS_vs_CRLB": 1.0,
+      "N_penalty_factor_vs_untrunc": 5.859535194764999,
+      "efficiency_vs_untruncated": 0.17066200078351193,
+      "sigma2_I1": 0.34132400156702386,
+      "xi": 1.5
+    },
+    {
+      "ARE_RMS_vs_CRLB": 1.0,
+      "N_penalty_factor_vs_untrunc": 2.4464427205140336,
+      "efficiency_vs_untruncated": 0.40875676001516414,
+      "sigma2_I1": 0.8175135200303283,
+      "xi": 2.0
+    },
+    {
+      "ARE_RMS_vs_CRLB": 1.0,
+      "N_penalty_factor_vs_untrunc": 1.945806421871979,
+      "efficiency_vs_untruncated": 0.5139257372981336,
+      "sigma2_I1": 1.0278514745962672,
+      "xi": 2.192
+    },
+    {
+      "ARE_RMS_vs_CRLB": 1.0,
+      "N_penalty_factor_vs_untrunc": 1.3623037390219725,
+      "efficiency_vs_untruncated": 0.7340506902799236,
+      "sigma2_I1": 1.4681013805598473,
+      "xi": 2.63
+    },
+    {
+      "ARE_RMS_vs_CRLB": 1.0,
+      "N_penalty_factor_vs_untrunc": 1.258328179566292,
+      "efficiency_vs_untruncated": 0.7947052416363035,
+      "sigma2_I1": 1.589410483272607,
+      "xi": 2.78
+    },
+    {
+      "ARE_RMS_vs_CRLB": 1.0,
+      "N_penalty_factor_vs_untrunc": 1.1542956674083062,
+      "efficiency_vs_untruncated": 0.8663291635194819,
+      "sigma2_I1": 1.7326583270389637,
+      "xi": 3.0
+    },
+    {
+      "ARE_RMS_vs_CRLB": 1.0,
+      "N_penalty_factor_vs_untrunc": 1.0091852051530728,
+      "efficiency_vs_untruncated": 0.9908983949564742,
+      "sigma2_I1": 1.9817967899129485,
+      "xi": 4.0
+    },
+    {
+      "ARE_RMS_vs_CRLB": 1.0,
+      "N_penalty_factor_vs_untrunc": 1.0000013488478174,
+      "efficiency_vs_untruncated": 0.999998651154002,
+      "sigma2_I1": 1.999997302308004,
+      "xi": 6.0
+    }
+  ],
+  "scope_note": "N_min and systematic-floor bounds (B > Z * delta_sys) are exact asymptotic theorems for truncated Gaussian peaks. L_fb_inv columns normalize transparently to reference fiducial cross sections of 1 pb and 10 pb (order-of-magnitude LO DIS reference, NOT full ePIC GEANT4 detector or beam-background simulation).",
+  "symbolic_proofs": {
+    "detector_angular_dilution_limit": "sigma_p^2 / (sigma_p^2 + sigma_det^2)",
+    "eddington_pT_migration_factor": "exp(alpha^2 * sigma_pT^2 / 2)",
+    "fisher_info_dimless_limit_inf": 2,
+    "fisher_info_small_xi_series": "4*xi**4/45",
+    "rms_attains_exact_crlb_in_truncated_gaussian": true,
+    "systematic_floor_condition": "B > Z * delta_sys strictly required for ANY finite integrated luminosity",
+    "untruncated_N_each_formula": "Z^2 / (B^2 - Z^2 * delta_sys^2)"
+  },
+  "theorem": "T6_eic_fisher_systematic_floor_detector_and_luminosity"
+}

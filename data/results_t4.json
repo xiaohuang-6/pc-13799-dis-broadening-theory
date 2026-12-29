@@ -1,0 +1,185 @@
+{
+  "au197_woods_saxon": {
+    "A": 197,
+    "R_fm": 6.38,
+    "T_A_0_fm2": 2.1608562991415323,
+    "a_fm": 0.535,
+    "c_at_b0": 3.874410071649183,
+    "calibrated_sigma_eff_fm2": 1.7929975598971637,
+    "jensen_delta_k2_amplification_vs_plugin": 1.220525591334942,
+    "jensen_k2_ratio_E_c2_over_Ec2": 1.1379317369023794,
+    "mean_T_A_MB_fm2": 1.48912639911966,
+    "mean_T_A_central_ble3_fm2": 2.035290755338327,
+    "mean_c_MB": 2.67,
+    "mean_c_central_ble3": 3.649271358002875,
+    "quad_norm_check": 1.0,
+    "rel_var_c_MB": 0.13793173690237942,
+    "rho0_fm3": 0.16934601095263815,
+    "std_c_MB": 0.9916156307780614
+  },
+  "centrality_bins_au197": [
+    {
+      "b_range_fm": [
+        0.06,
+        2.31
+      ],
+      "centrality_pct": "0-20%",
+      "jensen_k2_factor": 1.00049,
+      "mean_c": 3.7347
+    },
+    {
+      "b_range_fm": [
+        2.44,
+        3.44
+      ],
+      "centrality_pct": "20-40%",
+      "jensen_k2_factor": 1.001,
+      "mean_c": 3.4061
+    },
+    {
+      "b_range_fm": [
+        3.56,
+        4.44
+      ],
+      "centrality_pct": "40-60%",
+      "jensen_k2_factor": 1.00271,
+      "mean_c": 2.9574
+    },
+    {
+      "b_range_fm": [
+        4.56,
+        5.44
+      ],
+      "centrality_pct": "60-80%",
+      "jensen_k2_factor": 1.01113,
+      "mean_c": 2.2876
+    },
+    {
+      "b_range_fm": [
+        5.56,
+        15.94
+      ],
+      "centrality_pct": "80-100%",
+      "jensen_k2_factor": 1.25813,
+      "mean_c": 1.0342
+    }
+  ],
+  "cpp_reference": {
+    "T_A_0_fm2": "2.160856299141532",
+    "jensen_k2_ratio": "1.137931736902379",
+    "mean_T_A_MB_fm2": "1.48912639911966",
+    "mean_c_central_ble3": "3.649271358002875",
+    "rho0_fm3": "0.1693460109526382"
+  },
+  "global_recoil_CT_model": [
+    {
+      "CT_indep_Au": 0.6253264952050486,
+      "CT_indep_p": 0.45348837209302323,
+      "CT_momcons_Au": -0.19829936512173266,
+      "CT_momcons_p": -0.4186046511627907,
+      "Delta_CT_indep": 0.17183812311202526,
+      "Delta_CT_momcons": 0.22030528604105803,
+      "N_acc": 12,
+      "S2_sum_fi2": 0.22,
+      "eta_acc": 1.0
+    },
+    {
+      "CT_indep_Au": 0.49473373114163477,
+      "CT_indep_p": 0.3603448275862069,
+      "CT_momcons_Au": -0.16850755358129824,
+      "CT_momcons_p": -0.3449843260188088,
+      "Delta_CT_indep": 0.13438890355542787,
+      "Delta_CT_momcons": 0.17647677243751053,
+      "N_acc": 10,
+      "S2_sum_fi2": 0.2,
+      "eta_acc": 0.85
+    },
+    {
+      "CT_indep_Au": 0.3584233825510737,
+      "CT_indep_p": 0.2627118644067797,
+      "CT_momcons_Au": -0.14550228841245916,
+      "CT_momcons_p": -0.2765793528505393,
+      "Delta_CT_indep": 0.09571151814429406,
+      "Delta_CT_momcons": 0.13107706443808012,
+      "N_acc": 8,
+      "S2_sum_fi2": 0.18,
+      "eta_acc": 0.7
+    },
+    {
+      "CT_indep_Au": 0.16827955033288464,
+      "CT_indep_p": 0.12359550561797752,
+      "CT_momcons_Au": -0.18891409823486804,
+      "CT_momcons_p": -0.25944841675178754,
+      "Delta_CT_indep": 0.044684044714907105,
+      "Delta_CT_momcons": 0.07053431851691948,
+      "N_acc": 6,
+      "S2_sum_fi2": 0.14,
+      "eta_acc": 0.5
+    }
+  ],
+  "issue_8032_ws_check": {
+    "note": "Sign and O(20-30%) magnitude match exact Jensen convexity/concavity theorem (GBW upper limit on Delta<k_T^2> ratio reported above; Sudakov + cut attenuate slightly).",
+    "observed_ws_over_plugin_ratio": 1.2,
+    "plugin_c2p67_shift_rad": 0.0046,
+    "ws_mb_shift_rad": 0.00552
+  },
+  "jensen_inequality_checks": [
+    {
+      "Gamma_p": 0.05,
+      "S_Au_WS_avg": 0.8761194262977594,
+      "S_Au_plugin": 0.8750274689776167,
+      "S_ratio_avg_over_plug": 1.001247912047171,
+      "WW_1mExp_WS_avg": 0.2546850426787612,
+      "WW_1mExp_plugin": 0.25945953406876715,
+      "WW_ratio_avg_over_plug": 0.9815983197258787
+    },
+    {
+      "Gamma_p": 0.2,
+      "S_Au_WS_avg": 0.5985783464244798,
+      "S_Au_plugin": 0.5862552523672196,
+      "S_ratio_avg_over_plug": 1.0210200147589317,
+      "WW_1mExp_WS_avg": 0.6636582635111208,
+      "WW_1mExp_plugin": 0.6992572407315361,
+      "WW_ratio_avg_over_plug": 0.9490902987530412
+    },
+    {
+      "Gamma_p": 0.5,
+      "S_Au_WS_avg": 0.3025718573558765,
+      "S_Au_plugin": 0.2631581754560287,
+      "S_ratio_avg_over_plug": 1.1497718314528802,
+      "WW_1mExp_WS_avg": 0.893869914233205,
+      "WW_1mExp_plugin": 0.9503992835103628,
+      "WW_ratio_avg_over_plug": 0.9405203999435239
+    },
+    {
+      "Gamma_p": 1.0,
+      "S_Au_WS_avg": 0.1258503768906975,
+      "S_Au_plugin": 0.06925222530934598,
+      "S_ratio_avg_over_plug": 1.8172755652043036,
+      "WW_1mExp_WS_avg": 0.9591461426394952,
+      "WW_1mExp_plugin": 0.9975397689237147,
+      "WW_ratio_avg_over_plug": 0.9615116835636098
+    },
+    {
+      "Gamma_p": 2.0,
+      "S_Au_WS_avg": 0.04742371531122987,
+      "S_Au_plugin": 0.0047958707102964205,
+      "S_ratio_avg_over_plug": 9.888447411523055,
+      "WW_1mExp_WS_avg": 0.9812820543212396,
+      "WW_1mExp_plugin": 0.9999939472630512,
+      "WW_ratio_avg_over_plug": 0.981287993799337
+    }
+  ],
+  "symbolic_proofs": {
+    "CT_2body_limit_indep": "k2 / (k2 + 4*j2)",
+    "CT_indep_formula": "(eta_acc^2 - S2)*k2 / (S2*k2 + N_acc*j2)",
+    "CT_indep_zero_at_k2_zero": true,
+    "CT_momentum_conserving_cov_sum": "-N_acc*(N_acc - 1)/(N_tot - 1)*j2",
+    "CT_strictly_increasing_in_k2": true,
+    "dipole_exp_strictly_convex": true,
+    "jensen_theorem": "E_b[1 - exp(-(N_c/C_F) c(b) Gamma_p(r))] < 1 - exp(-(N_c/C_F) E[c] Gamma_p(r)), while both share the same r->0 slope E[c], so the normalized optical-Glauber WW profile decays STRICTLY FASTER in dipole size r => strictly broader q_T distribution than plugging in the single mean opacity c = E[c]!",
+    "ww_1_minus_exp_strictly_concave": true,
+    "ww_factor_c_cancels_identically": true
+  },
+  "theorem": "T4_woods_saxon_jensen_and_global_recoil_CT"
+}
