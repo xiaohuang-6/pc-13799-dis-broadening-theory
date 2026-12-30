@@ -47,14 +47,25 @@ test "$PYC_BEFORE" -eq 0
 # 3. Verify SHA-256 manifest
 python3 -B src/build_manifest.py --verify
 
-# 4. Zero-warning ISO C++17 build & byte-identical replay
+# 4. Zero-warning ISO C++17 builds & byte-identical replay
 TMP_JSON="$(mktemp)"
-trap 'rm -f "$TMP_JSON"' EXIT
+TMP_GEN="$(mktemp)"
+TMP_SMOKE="$(mktemp)"
+trap 'rm -f "$TMP_JSON" "$TMP_GEN" "$TMP_SMOKE"' EXIT
 g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror src/cross_check.cpp -o src/cross_check
 echo "CPP17_ZERO_WARNING_BUILD=OK"
 ./src/cross_check "$TMP_JSON"
 cmp -s "$TMP_JSON" data/cpp_cross_check.json
 echo "CPP17_REPLAY_BYTE_IDENTICAL=YES"
+g++ -std=c++17 -O2 -fopenmp -Wall -Wextra -Wpedantic -Werror src/legacy_pivot_gen.cpp -o "$TMP_GEN"
+"$TMP_GEN" 0 "$TMP_SMOKE" --test
+python3 -B -c '
+import json, sys
+d = json.load(open(sys.argv[1], "r", encoding="utf-8"))
+assert d["pc"] == 13799 and d["task"] == 0 and len(d["rows"]) == 8 and len(d["columns"]) == 6
+assert all(len(r) == 6 for r in d["rows"])
+' "$TMP_SMOKE"
+echo "LEGACY_PIVOT_GEN_SMOKE=OK"
 
 # 5. Live SymPy + 80-dps python-flint Arb theorem verification (T1-T6)
 python3 -B src/prove_theorem_1.py --verify
@@ -71,7 +82,7 @@ python3 -B src/check_cpp_agreement.py --verify
 python3 -B src/audit_legacy_pivot.py --verify
 python3 -B src/audit_primary_sources.py --verify
 
-# 8. 32/32 adversarial physics/math/code & manifest SHA-256 tamper tests
+# 8. 34/34 adversarial physics/math/code & manifest SHA-256 tamper tests
 python3 -B src/tamper_suite.py --verify
 
 # 9. Secret/path/forbidden-file leak scan (never echo private paths)

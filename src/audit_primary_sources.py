@@ -143,17 +143,8 @@ def build_report() -> dict:
         "Exceeds 0.01 threshold at exact 89 GeV endpoint; shifting to P=3, Q^2=2 gives x_g=0.00564.",
     )
 
-    # AUD-06: Issue #8032 Sec. 3.4 vs Theorem 4 Woods-Saxon mean-exponent plug-in gap!
-    ws_obs_ratio = t4["issue_8032_ws_check"]["observed_ws_over_plugin_ratio"]
-    add_check(
-        "AUD-06",
-        "Issue #8032 Sec. 3.4 vs Theorem 4",
-        "WS min-bias / plug-in (c=2.67) broadening ratio (0.00552 / 0.00460)",
-        ws_obs_ratio,
-        1.000,
-        5.0,
-        "Flagged intentionally: optical Glauber averaging shifts the dijet broadening +20.0% above single mean-exponent plug-in c=2.67, explained by Theorem 4 Jensen concavity of 1 - exp(-(N_c/C_F) c Gamma_p).",
-    )
+    # Note: AUD-06 (previously attributing #8032's +20.0% WS-vs-plugin shift to double-T_A
+    # Jensen concavity) was withdrawn in round 1 after correcting Theorem 4.1 to single-T_A weighting.
 
     # AUD-07: Zheng et al. (1403.2413v3) Table II quadrature-variance sum check
     z_var_sum = sum(r["marginal_variance_fraction"] for r in t2["zheng_1403_2413_table_II_decomposition"])
@@ -187,10 +178,10 @@ def build_report() -> dict:
         "note": f"Pooled 6-seed mean = +{s_mean:.5f} +/- {s_se_mean:.5f} rad (vs single seed 230: +0.00597 +/- 0.00225 rad); empirical SD across seeds is 1.35x larger than seed-230 linearized SE (note also seed-230 was 1.64x above the 6-seed mean).",
     })
 
-    # AUD-09: Legacy HPC pivot archive sign-reversal audit
+    # AUD-09: Legacy exploratory MC sign-reversal audit (generator published in src/legacy_pivot_gen.cpp)
     add_check(
         "AUD-09",
-        "Legacy HPC pivot archive (jobs/PC-13799/results_{0..3}.json)",
+        "Legacy MC generator (src/legacy_pivot_gen.cpp, data/legacy_pivot_summary.json)",
         "Task 0 (cut=0.6) exact sampled-(u,v) unnorm reversal frac vs Theorem 1 exact integral",
         piv["tasks"][0]["exact_on_sampled_uv_lt_1_frac"],
         piv["tasks"][0]["theorem1_exact_box_frac"],

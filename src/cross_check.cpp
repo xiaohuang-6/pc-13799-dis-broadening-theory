@@ -326,8 +326,29 @@ int main(int argc, char** argv) {
     }
     const double mean_ta = sum_ta / norm_w;
     const double mean_ta2 = sum_ta2 / norm_w;
-    const double jensen_k2 = mean_ta2 / (mean_ta * mean_ta);
-    const double c_cent = 2.670 * (tc / wc) / mean_ta;
+    const double c_target = 2.670;
+    const double scale_c = c_target / mean_ta;
+    double mean_c_single = 0.0, norm_geom_c = 0.0, sum_geom_c2 = 0.0;
+    double h_avg_0p5 = 0.0;
+    for (int i = 0; i < nb; ++i) {
+        double bv = (i + 0.5) * db;
+        double tv = ws_TA(bv, R, a, rho0);
+        double aw = 2.0 * kPi * bv * db;
+        double wt = aw * tv;
+        double cv = scale_c * tv;
+        double p1 = wt / norm_w;
+        mean_c_single += p1 * cv;
+        norm_geom_c += aw * cv;
+        sum_geom_c2 += aw * cv * cv;
+        if (cv > 0.0) h_avg_0p5 += p1 * (1.0 - std::exp(-2.25 * cv * 0.5)) / cv;
+    }
+    const double single_TA_k2_ratio = mean_c_single / c_target;
+    const double geom_k2_ratio = (sum_geom_c2 / norm_geom_c) / c_target;
+    (void)geom_k2_ratio;
+    const double kurtosis_k4_ratio = mean_ta2 / (mean_ta * mean_ta);
+    const double c_cent = c_target * (tc / wc) / mean_ta;
+    const double h_plug_0p5 = (1.0 - std::exp(-2.25 * c_target * 0.5)) / c_target;
+    const double ww_norm_h_ratio_G0p5 = h_avg_0p5 / h_plug_0p5;
 
     // T5 2D isotropic Gaussian cross-check
     const double t5_sp = eval_t5_2d_iso_gauss(4.0, 1.10, 0.25, 0.02, 3.4, 0.3 * kPi);
@@ -378,10 +399,12 @@ int main(int argc, char** argv) {
     os << "  },\n";
     os << "  \"T4\": {\n";
     os << "    \"T_A_0_fm2\": " << T0 << ",\n";
-    os << "    \"jensen_k2_ratio\": " << jensen_k2 << ",\n";
+    os << "    \"kurtosis_k4_ratio\": " << kurtosis_k4_ratio << ",\n";
     os << "    \"mean_T_A_MB_fm2\": " << mean_ta << ",\n";
     os << "    \"mean_c_central_ble3\": " << c_cent << ",\n";
-    os << "    \"rho0_fm3\": " << rho0 << "\n";
+    os << "    \"rho0_fm3\": " << rho0 << ",\n";
+    os << "    \"single_TA_k2_ratio\": " << single_TA_k2_ratio << ",\n";
+    os << "    \"ww_norm_h_ratio_G0p5\": " << ww_norm_h_ratio_G0p5 << "\n";
     os << "  },\n";
     os << "  \"T5\": {\n";
     os << "    \"iso_gauss_delta_2d\": " << t5_delta << ",\n";

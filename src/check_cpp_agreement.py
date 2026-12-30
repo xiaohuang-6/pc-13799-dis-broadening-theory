@@ -68,8 +68,10 @@ def main() -> None:
         check_pair("T4.rho0_fm3", cpp["T4"]["rho0_fm3"], float(t4["rho0_fm3"]), 1e-12),
         check_pair("T4.T_A_0_fm2", cpp["T4"]["T_A_0_fm2"], float(t4["T_A_0_fm2"]), 1e-12),
         check_pair("T4.mean_T_A_MB_fm2", cpp["T4"]["mean_T_A_MB_fm2"], float(t4["mean_T_A_MB_fm2"]), 1e-12),
-        check_pair("T4.jensen_k2_ratio", cpp["T4"]["jensen_k2_ratio"], float(t4["jensen_k2_ratio"]), 1e-12),
+        check_pair("T4.single_TA_k2_ratio", cpp["T4"]["single_TA_k2_ratio"], float(t4["single_TA_k2_ratio"]), 1e-12),
+        check_pair("T4.kurtosis_k4_ratio", cpp["T4"]["kurtosis_k4_ratio"], float(t4["kurtosis_k4_ratio"]), 1e-12),
         check_pair("T4.mean_c_central_ble3", cpp["T4"]["mean_c_central_ble3"], float(t4["mean_c_central_ble3"]), 1e-12),
+        check_pair("T4.ww_norm_h_ratio_G0p5", cpp["T4"]["ww_norm_h_ratio_G0p5"], float(t4["ww_norm_h_ratio_G0p5"]), 1e-12),
     )
     max_err["T5"] = max(
         check_pair("T5.iso_gauss_sigma_p_2d", cpp["T5"]["iso_gauss_sigma_p_2d"], float(t5["iso_gauss_sigma_p_2d"]), 1e-5),

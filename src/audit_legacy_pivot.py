@@ -1,9 +1,11 @@
-"""Read-only audit of the legacy HPC pivot archive for PC-13799 (32,768 parameter
+"""Audit of the legacy exploratory MC archive for PC-13799 (32,768 parameter
 rows x 131,072 paired MC draws each = 4.29 billion draws total).
 
-Does NOT redistribute raw archive data. Commits only the compact derived
-summary JSON (data/legacy_pivot_summary.json). With --source-dir <path>,
-re-audits the raw files read-only and verifies byte-exact match to the summary.
+The exact standalone regenerating generator and seeds are published in
+`src/legacy_pivot_gen.cpp`. Commits only the compact derived summary JSON
+(`data/legacy_pivot_summary.json`). With `--source-dir <path>`, audits the
+regenerated `results_{0..3}.json` files and verifies byte-exact match to the
+summary and SHA-256 digests.
 """
 import argparse
 import hashlib
@@ -193,6 +195,12 @@ def main() -> None:
         t1 = json.load(open("data/results_t1.json", "r", encoding="utf-8"))
         for t in range(4):
             assert abs(d["tasks"][t]["theorem1_exact_box_frac"] - round(t1["pivot_analytic_reversal_fractions"][t]["exact_box_fraction_unnorm_lt_1"], 6)) < 1e-6
+        # Verify standalone regenerating generator exists with expected seed formula
+        gen_path = os.path.join(os.path.dirname(__file__), "legacy_pivot_gen.cpp")
+        assert os.path.isfile(gen_path), f"Missing generator {gen_path}"
+        gen_txt = open(gen_path, "r", encoding="utf-8").read()
+        assert "constexpr int id = 13799;" in gen_txt
+        assert "static_cast<std::uint64_t>(id) << 32" in gen_txt
         print(
             f"LEGACY_PIVOT_SUMMARY_VERIFY=PASS rows={d['total_rows']} "
             f"lt1={d['total_unnorm_ratio_lt_1']} cond_gt1={d['total_conditional_var_gt_1']}"

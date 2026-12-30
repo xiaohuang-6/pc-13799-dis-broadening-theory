@@ -1,4 +1,4 @@
-"""32 adversarial physics, math, code, and SHA-256 manifest tamper tests.
+"""34 adversarial physics, math, code, and SHA-256 manifest tamper tests.
 
 Every single mutation is executed in an isolated temporary copy of the repo
 and MUST be rejected (nonzero exit code) by the real verifier scripts.
@@ -56,11 +56,12 @@ def main() -> None:
         ("T3_03_gen_z_corrupt", "data/results_t3.json", lambda d: d["c_fid_arbitrary_z_at_deta3"][2].__setitem__("c_fid_at_deta3", -1.7254), ["python3", "-B", "src/prove_theorem_3.py", "--verify"]),
         ("T3_04_sud_clamp_corrupt", "data/results_t3.json", lambda d: d["clamped_vs_unclamped_sudakov"]["EIC_P4_Q2_4_fid3_clamped"]["exp_neg_S_pert"].__setitem__("b_5.0", 0.5), ["python3", "-B", "src/prove_theorem_3.py", "--verify"]),
         ("T3_05_beta0_shift", "data/results_t3.json", lambda d: d["beta0_nf3_vs_nf5"].__setitem__("beta0_nf5", 0.75), ["python3", "-B", "src/prove_theorem_3.py", "--verify"]),
-        # T4 mutations (4)
-        ("T4_01_jensen_k2_corrupt", "data/results_t4.json", lambda d: d["au197_woods_saxon"].__setitem__("jensen_k2_ratio_E_c2_over_Ec2", 1.0), ["python3", "-B", "src/prove_theorem_4.py", "--verify"]),
+        # T4 mutations (5)
+        ("T4_01_single_TA_k2_corrupt", "data/results_t4.json", lambda d: d["au197_woods_saxon"].__setitem__("single_TA_k2_ratio_over_plugin", 1.138), ["python3", "-B", "src/prove_theorem_4.py", "--verify"]),
         ("T4_02_c_central_corrupt", "data/results_t4.json", lambda d: d["au197_woods_saxon"].__setitem__("mean_c_central_ble3", 2.67), ["python3", "-B", "src/prove_theorem_4.py", "--verify"]),
-        ("T4_03_jensen_WW_flip", "data/results_t4.json", lambda d: d["jensen_inequality_checks"][1].__setitem__("WW_ratio_avg_over_plug", 1.05), ["python3", "-B", "src/prove_theorem_4.py", "--verify"]),
+        ("T4_03_ww_norm_h_convex_flip", "data/results_t4.json", lambda d: d["jensen_inequality_checks"][1].__setitem__("WW_norm_h_ratio_avg_over_plug", 0.95), ["python3", "-B", "src/prove_theorem_4.py", "--verify"]),
         ("T4_04_CT_delta_corrupt", "data/results_t4.json", lambda d: d["global_recoil_CT_model"][0].__setitem__("Delta_CT_indep", -0.01), ["python3", "-B", "src/prove_theorem_4.py", "--verify"]),
+        ("T4_05_kurtosis_k4_corrupt", "data/results_t4.json", lambda d: d["au197_woods_saxon"].__setitem__("kurtosis_k4_ratio_E_c2_over_Ec2", 1.0), ["python3", "-B", "src/prove_theorem_4.py", "--verify"]),
         # T5 mutations (3)
         ("T5_01_detJ_corrupt", "data/results_t5.json", lambda d: d["symbolic_proofs"].__setitem__("jacobian_det_abs", 2), ["python3", "-B", "src/prove_theorem_5.py", "--verify"]),
         ("T5_02_slice_ratio_corrupt", "data/results_t5.json", lambda d: d["polar_vs_slice_study"][4].__setitem__("slice_over_2d_delta_ratio", 1.0), ["python3", "-B", "src/prove_theorem_5.py", "--verify"]),
@@ -74,9 +75,10 @@ def main() -> None:
         ("PIV_01_cond_count_drop", "data/legacy_pivot_summary.json", lambda d: d["tasks"][0].__setitem__("conditional_var_gt_1_count", 8000), ["python3", "-B", "src/audit_legacy_pivot.py", "--verify"]),
         ("PIV_02_pull_rms_bad", "data/legacy_pivot_summary.json", lambda d: d["tasks"][1].__setitem__("paired_pull_rms_z", 1.50), ["python3", "-B", "src/audit_legacy_pivot.py", "--verify"]),
         ("AUD_01_flag_silenced", "data/audit_report.json", lambda d: d["checked_by_calculation"][3].__setitem__("flagged", False), ["python3", "-B", "src/audit_primary_sources.py", "--verify"]),
-        # Manifest SHA-256 tamper tests (2)
+        # Manifest SHA-256 tamper tests (3)
         ("MAN_01_readme_byte_flip", "README.md", None, ["python3", "-B", "src/build_manifest.py", "--verify"]),
         ("MAN_02_extra_forbidden_pyc", "src/evil.pyc", None, ["python3", "-B", "src/build_manifest.py", "--verify"]),
+        ("MAN_03_legacy_gen_byte_flip", "src/legacy_pivot_gen.cpp", None, ["python3", "-B", "src/build_manifest.py", "--verify"]),
     ]
 
     from concurrent.futures import ThreadPoolExecutor
@@ -87,7 +89,7 @@ def main() -> None:
             work = os.path.join(tmp, name)
             shutil.copytree(root, work, ignore=shutil.ignore_patterns(".git", "__pycache__", "cross_check"))
             target = os.path.join(work, target_rel)
-            if name == "MAN_01_readme_byte_flip":
+            if name in ("MAN_01_readme_byte_flip", "MAN_03_legacy_gen_byte_flip"):
                 with open(target, "a", encoding="utf-8") as f:
                     f.write(" ")
             elif name == "MAN_02_extra_forbidden_pyc":

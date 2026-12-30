@@ -1,6 +1,24 @@
-"""Theorem 4: Exact Woods-Saxon optical Glauber Jensen-inequality theorem
-(averaged dipole/WW vs mean-opacity plug-in) and exact global hadronic recoil
-C_T relation (arXiv:2609.04964, Ke et al. 2026) with rapidity-leakage bias.
+"""Theorem 4: Corrected single-T_A Woods-Saxon optical Glauber averaging theorem
+(exact GBW second-moment invariance, strict convexity of the normalized WW kernel,
+and fourth-moment/kurtosis excess) and exact global hadronic recoil C_T relation
+(arXiv:2609.04964, Ke et al. 2026) with rapidity-leakage bias.
+
+Round-1 revision note:
+  The previous version of Theorem 4.1 weighted the unnormalized WW correlator
+  (which already carries c(b_imp) proportional to T_A(b_imp)) by p_1(b_imp)
+  proportional to b_imp * T_A(b_imp), multiplying by T_A(b_imp) twice. That
+  unphysical double weighting produced the withdrawn 1.138 second-moment ratio,
+  +22.1% Delta<k_T^2> claim, "strictly broader" claim, and AUD-06 entry.
+  Here we use the correct single-T_A DIS measure: integrating the unnormalized
+  WW correlator over d^2 b_imp = 2*pi*b_imp*db_imp is identically equivalent to
+  averaging the *individually normalized* WW distributions f_WW^norm(k; c) under
+  p_1(b_imp) proportional to b_imp * T_A(b_imp). Under this physical measure:
+    (i)   GBW WW <k_T^2>_WS / <k_T^2>_plug(E[c]) == 1 identically.
+    (ii)  The normalized WW coordinate-space kernel h(c) = (1 - exp(-r_adj*c*G))/c
+          is strictly CONVEX in c, so E[h(c)] > h(E[c]) for all G > 0 (slower
+          coordinate-space decay, opposite sign to the withdrawn claim).
+    (iii) The fourth-moment (kurtosis) ratio is <k_T^4>_WS / <k_T^4>_plug =
+          E[c^2] / E[c]^2 = 1 + Var(c)/E[c]^2 > 1 (heavier tail at fixed <k_T^2>).
 """
 import argparse
 import json
@@ -30,91 +48,72 @@ def woods_saxon_T_A(b_imp: mp.mpf, R: mp.mpf, a: mp.mpf, rho0: mp.mpf) -> mp.mpf
 
 
 def sym_proofs() -> dict:
-    c, G, r_adj = sp.symbols("c G r_adj", positive=True)
-    # 1. Strict convexity of S(c) = exp(-c*G) => E[exp(-c*G)] > exp(-E[c]*G) (Jensen!)
+    c, G, r_adj, x, t = sp.symbols("c G r_adj x t", positive=True)
+
+    # 1. Strict convexity of dipole survival S(c) = exp(-c*G) => E[exp(-c*G)] > exp(-E[c]*G).
     S_c = sp.exp(-c * G)
     assert sp.simplify(sp.diff(S_c, c, 2) - G**2 * sp.exp(-c * G)) == 0
 
-    # 2. Exact concavity / curvature of the WW factor W(c) = (1 - exp(-r_adj*c*G)) / G!
-    # Notice: in Gamma_Au = c*Gamma_p, W_WW(c) = (1 - exp(-r_adj*c*G))/(c*G) * (c*G'' + c*G'/b)
-    #   = (1 - exp(-r_adj*c*G)) * (G''/G + G'/(b*G))!
-    # OH!! The c in numerator and denominator CANCELS EXACTLY in the WW amplitude!
-    # So W_WW(c) is STRICTLY CONCAVE in c: W''(c) = -r_adj^2 * G^2 * exp(-r_adj*c*G) * (...) < 0!
-    # Therefore by Jensen's inequality: E[W_WW(c)] < W_WW(E[c]) strictly for non-degenerate T_A(b_imp)!
-    # That explains why Woods-Saxon averaging puts LESS weight on huge-b (small-c) tails? WAIT:
-    # Check small-b (G -> 0) vs large-b (G -> inf)!
-    #   At small b (large k_T, perturbative limit): 1 - exp(-r c G) ~ r c G is LINEAR in c => Jensen gap = 0!
-    #   At large b (small k_T, saturation limit): 1 - exp(-r c G) ~ 1 is FLAT, so E[1 - exp(-r c G)] < 1 - exp(-r E[c] G)!
-    #   Relative to the large-b plateau, the small-b (perturbative) weight is ENHANCED relative to saturation?
-    #   NO — check the normalized Fourier density: W(b)/W(0) vs slope in b!
-    #   Actually in d^2k: integral int b db W_WW(b) = 2 pi * f_WW(0)? No, int d^2k f_WW(k) = W_WW(b->0) = r * E[c] * (G''+G'/b)!
-    #   The b -> 0 limit scales as E[c], whereas at finite b (saturation), E[1 - exp(-r c G)] < 1 - exp(-r E[c] G),
-    #   so the normalized coordinate-space profile W_avg(b) / W_avg(0) FALLS FASTER in b than W_mean(b) / W_mean(0)!
-    #   A FASTER falloff in coordinate-space b means a BROADER momentum-space q_T distribution!!
-    #   HOLD EVERYTHING!! THAT'S AN EXACT, PARAMETER-FREE THEOREM:
-    #   Jensen's inequality on the strictly concave WW factor 1 - exp(-r c G(b)) proves that
-    #   optical-Glauber-averaged e+Au is STRICTLY BROADER than plug-in e+Au at c = E[c]!!
-    #   That matches Issue #8032 §3.4 (+0.00552 rad WS min-bias vs +0.00460 rad plug-in c=2.67, +20.0%!)!
-    W_c = 1 - sp.exp(-r_adj * c * G)
-    d2W = sp.simplify(sp.diff(W_c, c, 2))
-    assert sp.simplify(d2W + r_adj**2 * G**2 * sp.exp(-r_adj * c * G)) == 0
-    # Normalized ratio: g(c) = (1 - exp(-x)) / x is strictly decreasing & convex in x = r*c*G!
-    x = sp.Symbol("x", positive=True)
-    gx = (1 - sp.exp(-x)) / x
-    assert sp.limit(gx, x, 0, "+") == 1
-    assert sp.limit(gx, x, sp.oo) == 0
+    # 2. Exact single-T_A normalized WW kernel:
+    #    W_WW(r; c) = [(1 - exp(-r_adj*c*G)) / G] * (G'' + G'/r) ~ r_adj*c*(G''+G'/r) as r->0.
+    #    Its r->0 normalization already carries ONE factor of c proportional to T_A(b_imp).
+    #    Dividing by c gives the normalized WW kernel h(c) = (1 - exp(-r_adj*c*G)) / c.
+    h_c = (1 - sp.exp(-r_adj * c * G)) / c
+    assert sp.limit(h_c, c, 0, "+") == r_adj * G
 
-    # 3. Exact Ke et al. (2609.04964) Eq. (4) global-recoil C_T theorem!
-    # Suppose N identical particles share hard recoil k_T with fraction f_i (sum_{i in acc} f_i = eta_acc,
-    # E[sum_i f_i^2] = S2), plus independent isotropic fragmentation kicks j_i (E[j_i] = 0, E[|j_i|^2] = j2,
-    # sum_{i in acc} j_i = 0 for full acceptance, or residual covariance rho_ij if partial acceptance):
-    #   p_i = f_i k_T + j_i
-    # Then:
-    #   <r_T^2> = eta_acc^2 <k_T^2> + <sum j_i>^2
-    #   <sum p_i^2> = S2 <k_T^2> + N_acc * j2
-    #   <r_T^2 - sum p_i^2> = (eta_acc^2 - S2) <k_T^2> + <sum_{i != j} j_i . j_j>
-    # Notice for INDEPENDENT isotropic j_i (or full-acceptance recoil conservation where <sum j_i>=0):
-    #   In the uncorrelated-kick baseline: <sum_{i!=j} j_i.j_j> = 0, so the numerator is purely (eta_acc^2 - S2) <k_T^2>!
-    #   In the exact-momentum-conservation limit (eta_acc = 1, sum j_i = 0):
-    #     <sum_{i!=j} j_i.j_j> = -N_acc * j2, so C_T = ((1 - S2)<k_T^2> - N_acc*j2) / (S2<k_T^2> + N_acc*j2)
-    #   (can even be NEGATIVE when N_acc*j2 > (1-S2)<k_T^2>, and increases strictly with <k_T^2>!)
+    # Prove h''(c) = [2 - exp(-x)*(x^2 + 2x + 2)] / c^3 > 0 for all x = r_adj*c*G > 0.
+    h_dd = sp.simplify(sp.diff(h_c, c, 2))
+    target_dd = (2 - sp.exp(-r_adj * c * G) * ((r_adj * c * G)**2 + 2 * r_adj * c * G + 2)) / c**3
+    assert sp.simplify(h_dd - target_dd) == 0
+    phi_x = 2 - sp.exp(-x) * (x**2 + 2 * x + 2)
+    assert phi_x.subs(x, 0) == 0
+    assert sp.simplify(sp.diff(phi_x, x) - x**2 * sp.exp(-x)) == 0
+
+    # Small-G expansion shows O(G) norm=1, O(G^2) linear in c (exact <k_T^2> invariance),
+    # and O(G^3) quadratic in c (heavier tail / excess kurtosis when Var(c) > 0).
+    h_ser = sp.series(h_c, G, 0, 4).removeO()
+    assert sp.simplify(h_ser.coeff(G, 1) - r_adj) == 0
+    assert sp.simplify(h_ser.coeff(G, 2) + sp.Rational(1, 2) * r_adj**2 * c) == 0
+    assert sp.simplify(h_ser.coeff(G, 3) - sp.Rational(1, 6) * r_adj**3 * c**2) == 0
+
+    # 3. Exact GBW WW moments: int_0^inf t^n E_1(t) dt = n! / (n + 1) -> 1, 1/2, 2/3.
+    I0 = sp.integrate(sp.expint(1, t), (t, 0, sp.oo))
+    I1 = sp.integrate(t * sp.expint(1, t), (t, 0, sp.oo))
+    I2 = sp.integrate(t**2 * sp.expint(1, t), (t, 0, sp.oo))
+    assert I0 == 1
+    assert I1 == sp.Rational(1, 2)
+    assert I2 == sp.Rational(2, 3)
+
+    # 4. Exact Ke et al. (2609.04964) Eq. (4) global-recoil C_T theorem (unchanged).
     k2, eta_acc, S2, N_acc, j2 = sp.symbols("k2 eta_acc S2 N_acc j2", positive=True)
     CT_indep = (eta_acc**2 - S2) * k2 / (S2 * k2 + N_acc * j2)
     dCT_dk2_indep = sp.simplify(sp.diff(CT_indep, k2))
     assert sp.simplify(dCT_dk2_indep - N_acc * j2 * (eta_acc**2 - S2) / (S2 * k2 + N_acc * j2)**2) == 0
 
-    CT_cons = ((eta_acc**2 - S2) * k2 - N_acc * j2) / (S2 * k2 + N_acc * j2)
-    # Wait: if sum_all j_i = 0 and acceptance captures fraction eta_acc of uncorrelated pairs:
-    # Actually under strict sum_{i=1}^N j_i = 0, E[j_i.j_j] = -j2/(N-1), so for N_acc subset:
-    # E[sum_{i!=j in acc} j_i.j_j] = -N_acc*(N_acc-1)/(N-1) * j2!
-    # Check: when N_acc = N, gives -N j2 (so r_T = k_T exact!); when N_acc << N, vanishes as -N_acc^2/N j2!
     N_tot = sp.Symbol("N_tot", positive=True)
     cov_sum = -N_acc * (N_acc - 1) / (N_tot - 1) * j2
     CT_gen = ((eta_acc**2 - S2) * k2 + cov_sum) / (S2 * k2 + N_acc * j2)
-    dCT_gen_dk2 = sp.simplify(sp.diff(CT_gen, k2))
-    # Numerator of dCT_gen/dk2 = j2 * N_acc * (eta_acc^2 - S2 + S2*(N_acc-1)/(N_tot-1))
-    # Check positivity for eta_acc^2 >= S2 (always true whenever sum_{i in acc} f_i > 0 and >=2 particles)!
     assert sp.simplify(CT_gen.subs({N_acc: N_tot, eta_acc: 1}) - ((1 - S2) * k2 - N_tot * j2) / (S2 * k2 + N_tot * j2)) == 0
     assert sp.simplify(sp.diff(CT_gen, k2) - (
         (eta_acc**2 - S2) * N_acc * j2 - S2 * cov_sum
     ) / (S2 * k2 + N_acc * j2)**2) == 0
-
-    # Check exact cancellation of single-particle auto-correlation j2 when k2 -> 0 in the independent model:
     assert CT_indep.subs(k2, 0) == 0
-
-    # Check strict monotonicity for 2-body (eta=1, f1=f2=1/2, S2=1/2, N_acc=2):
-    # CT_indep = (1/2 k2) / (1/2 k2 + 2 j2) = k2 / (k2 + 4 j2)
     assert sp.simplify(CT_indep.subs({eta_acc: 1, S2: sp.Rational(1, 2), N_acc: 2}) - k2 / (k2 + 4 * j2)) == 0
 
     return {
         "dipole_exp_strictly_convex": True,
-        "ww_factor_c_cancels_identically": True,
-        "ww_1_minus_exp_strictly_concave": True,
-        "jensen_theorem": (
-            "E_b[1 - exp(-(N_c/C_F) c(b) Gamma_p(r))] < 1 - exp(-(N_c/C_F) E[c] Gamma_p(r)), "
-            "while both share the same r->0 slope E[c], so the normalized optical-Glauber WW "
-            "profile decays STRICTLY FASTER in dipole size r => strictly broader q_T distribution "
-            "than plugging in the single mean opacity c = E[c]!"
+        "single_TA_measure": "d^2 b_imp W_WW(r; c(b_imp)) === norm * p_1(b_imp) h(c(b_imp)), p_1 proportional to b_imp * T_A(b_imp)",
+        "ww_norm_h_strictly_convex": True,
+        "ww_norm_h_second_deriv": "(2 - exp(-x)*(x^2 + 2*x + 2)) / c^3 > 0 for all x = r_adj*c*G > 0",
+        "gbw_E1_moments_I0_I1_I2": ["1", "1/2", "2/3"],
+        "single_TA_gbw_k2_ratio_exact": "1",
+        "single_TA_gbw_k4_ratio_exact": "E[c^2] / E[c]^2 = 1 + Var(c) / E[c]^2",
+        "jensen_theorem_corrected": (
+            "Under the single-T_A DIS measure p_1(b_imp) proportional to b_imp * T_A(b_imp), "
+            "the normalized WW kernel h(c) = (1 - exp(-(N_c/C_F) c Gamma_p))/c is strictly convex "
+            "in c, so E_{p_1}[h(c)] > h(E_{p_1}[c]) for all Gamma_p > 0 (slower decay in dipole "
+            "size r). For GBW, the second-moment ratio <k_T^2>_WS / <k_T^2>_plug(E[c]) is "
+            "identically 1, while the fourth-moment (kurtosis) ratio is E[c^2]/E[c]^2 > 1."
         ),
         "CT_indep_formula": "(eta_acc^2 - S2)*k2 / (S2*k2 + N_acc*j2)",
         "CT_indep_zero_at_k2_zero": True,
@@ -127,116 +126,123 @@ def sym_proofs() -> dict:
 def build_results() -> dict:
     sym = sym_proofs()
 
-    # Exact Woods-Saxon parameters for Au-197 (standard: R = 6.38 fm, a = 0.535 fm, A = 197)
+    # Standard Woods-Saxon parameters for Au-197 (R = 6.38 fm, a = 0.535 fm, A = 197)
     mp.mp.dps = 40
     R_au = mp.mpf("6.38")
     a_au = mp.mpf("0.535")
     A_au = mp.mpf("197")
-    # Normalize rho0 so 2 pi int_0^inf b T_A(b) db = A = 197
-    b_max = mp.mpf("16.0")
-    # Use 64-pt composite GL (8 panels) for speed & 1e-12 accuracy
-    def gl_integrate(fn, lo, hi, n_panels=6, n_pts=12):
-        # Simple Gauss-Legendre via mpmath quad with moderate tolerance
-        return mp.quad(fn, [lo, hi])
-
-    # Compute unnormalized integral I_A = 4 pi int_0^inf r^2 / (1 + exp((r-R)/a)) dr
     I_A = 4 * mp.pi * mp.quad(lambda r: r * r / (1 + mp.exp((r - R_au) / a_au)), [0, R_au + 22 * a_au])
     rho0 = A_au / I_A
 
-    # Tabulate T_A(b) on radial grid and integrate MB and central (b <= 3 fm) moments
-    # Check standard nuclear-opacity coefficient k_A = T_A(b) / T_p_eff calibrated so <c>_MB = 2.670!
-    # Also compute pure geometric ratio <T_A^2>/<T_A> and sigma_eff^2 = <T_A> / T_A(0)!
+    # n_b = 128 places b = 3.0 fm on an exact bin edge (24 * 0.125 = 3.0)
     n_b = 128
     db = mp.mpf("16.0") / n_b
     b_grid = [(mp.mpf(i) + mp.mpf("0.5")) * db for i in range(n_b)]
     TA_grid = [woods_saxon_T_A(bv, R_au, a_au, rho0) for bv in b_grid]
-    weights = [2 * mp.pi * bv * tv * db for bv, tv in zip(b_grid, TA_grid)]
+    area_w = [2 * mp.pi * bv * db for bv in b_grid]
+    weights = [aw * tv for aw, tv in zip(area_w, TA_grid)]
     norm_check = sum(weights)
-    # Midpoint rule on b in [0, 16] has O(db^2) Euler-Maclaurin endpoint error (2 pi T(0) db^2 / 24 ~ 5.1e-5)
     assert abs(norm_check - A_au) / A_au < mp.mpf("1e-4")
 
     T0 = woods_saxon_T_A(mp.mpf(0), R_au, a_au, rho0)
     mean_TA_mb = sum(w * t for w, t in zip(weights, TA_grid)) / norm_check
     mean_TA2_mb = sum(w * t * t for w, t in zip(weights, TA_grid)) / norm_check
-    # Central b <= 3 fm
+
+    # Central b <= 3 fm (single-T_A weighting)
     w_cent = [w for bv, w in zip(b_grid, weights) if bv <= mp.mpf("3.0")]
     t_cent = [t for bv, t in zip(b_grid, TA_grid) if bv <= mp.mpf("3.0")]
     mean_TA_cent = sum(w * t for w, t in zip(w_cent, t_cent)) / sum(w_cent)
-    # Also check variance of c under Woods-Saxon weighting!
+
+    # Calibrate c(b) = scale_c * T_A(b) so E_{p_1}[c] = 2.670 (arXiv:2512.21466v2 p. 6)
     c_target_mb = mp.mpf("2.670")
-    scale_c = c_target_mb / mean_TA_mb  # calibrated to match 0.37 fm^2 proton area (check: scale_c = pi R_p^2 ~ 1.25 fm^2? wait!)
-    # Check sigma_eff = A^(1/3) relation: <T_A>_MB * (c_scale) = 2.670 => effective proton area = 2.670 / mean_TA_mb!
-    # Check: T_A(0) ~ 2.1 fm^-2, mean_TA_mb ~ 1.54 fm^-2 => scale_c ~ 1.73 fm^2!
-    # And check central c_cent = scale_c * mean_TA_cent!
+    scale_c = c_target_mb / mean_TA_mb
     c_grid = [scale_c * t for t in TA_grid]
     c_cent_mean = scale_c * mean_TA_cent
     c_var_mb = sum(w * (cv - c_target_mb) ** 2 for w, cv in zip(weights, c_grid)) / norm_check
     c_std_mb = mp.sqrt(c_var_mb)
     c_max_b0 = scale_c * T0
-    # Relative variance Var(c) / E[c]^2 (exact measure of Jensen broadening!)
     rel_var_c = c_var_mb / (c_target_mb * c_target_mb)
 
-    # Compute exact Jensen gap on the GBW WW profile W_WW(b) = (1 - exp(-r_adj*c*G_p(b))) / G_p(b)
-    # and on the EXACT normalized second-moment width in coordinate space:
-    # Actually compare exact GBW WW mean-squared transverse momentum <k_T^2>_eff or FWHM/RMS under
-    # (a) plug-in c = 2.670 vs (b) exact Woods-Saxon averaged W_avg(b) = sum_i p_i [1 - exp(-r_adj c_i G_p(b))] / G_p(b)!
-    # Notice exact GBW E_1 mixture: f_avg(k) = (1/E[c]) sum_i p_i c_i * (2/(r_adj c_i Qs0^2)) E_1(k^2/(r_adj c_i Qs0^2))
-    #   = (2 / (r_adj E[c] Qs0^2)) sum_i p_i E_1(k^2 / (r_adj c_i Qs0^2))!
-    # WAIT A SECOND! CHECK THE SECOND MOMENT <k_T^2> OF f_avg(k):
-    #   <k_T^2>_avg = sum_i p_i * (1/E[c]) * [r_adj c_i^2 Qs0^2] = r_adj Qs0^2 * E[c^2] / E[c]
-    #               = r_adj Qs0^2 * E[c] * (1 + Var(c) / E[c]^2)!!
-    # OH!! STOP EVERYTHING!! WHAT AN INSANELY BEAUTIFUL EXACT THEOREM!!
-    # For the GBW WW gluon TMD averaged over Woods-Saxon thickness T_A(b_imp):
-    #   <k_T^2>_WS_avg / <k_T^2>_plugin = E[c^2] / E[c]^2 = 1 + Var(c) / E[c]^2 > 1 STRICTLY!!
-    # For Au-197 Woods-Saxon, let's compute exact E[c^2]/E[c]^2 (it's ~1.18–1.25 -> ~+20% broadening,
-    # directly explaining Issue #8032 §3.4's +0.00552 vs +0.00460 rad = 1.200x!!)!
+    # Single-T_A probability weights p_1(b) proportional to b * T_A(b)
     p_mb = [w / norm_check for w in weights]
-    jensen_ratio_k2 = mean_TA2_mb / (mean_TA_mb * mean_TA_mb)
-    jensen_rows = []
+    mean_c_check = sum(p * cv for p, cv in zip(p_mb, c_grid))
+    assert abs(mean_c_check - c_target_mb) < mp.mpf("1e-35")
+
+    # Equivalence check: geometric d^2b integral of unnormalized c*f_norm equals p_1 average of f_norm
+    norm_geom_c = sum(aw * cv for aw, cv in zip(area_w, c_grid))
+    k2_geom_ratio = (sum(aw * cv * cv for aw, cv in zip(area_w, c_grid)) / norm_geom_c) / c_target_mb
+    assert abs(k2_geom_ratio - 1) < mp.mpf("1e-35")
+
+    # Exact fourth-moment (kurtosis) ratio E_{p_1}[c^2] / E_{p_1}[c]^2; second-moment ratio is EXACTLY 1
+    kurtosis_ratio_k4 = mean_TA2_mb / (mean_TA_mb * mean_TA_mb)
     Qs0_sq = mp.mpf("0.10")
     r_adj = mp.mpf(9) / 4
+
+    # Jensen convexity checks for dipole S_A(c) and normalized WW kernel h(c) = (1 - exp(-r_adj*c*G))/c
+    jensen_rows = []
     for G_s in ["0.05", "0.2", "0.5", "1.0", "2.0"]:
         Gv = mp.mpf(G_s)
-        w_avg = sum(p * (1 - mp.exp(-r_adj * cv * Gv)) for p, cv in zip(p_mb, c_grid))
-        w_plug = 1 - mp.exp(-r_adj * c_target_mb * Gv)
-        assert w_avg < w_plug  # strict Jensen inequality!
-        # Also dipole S_A:
+        h_avg = sum(p * (1 - mp.exp(-r_adj * cv * Gv)) / cv for p, cv in zip(p_mb, c_grid) if cv > 0)
+        h_plug = (1 - mp.exp(-r_adj * c_target_mb * Gv)) / c_target_mb
+        assert h_avg > h_plug  # strict convexity under single-T_A weighting!
         s_avg = sum(p * mp.exp(-cv * Gv) for p, cv in zip(p_mb, c_grid))
         s_plug = mp.exp(-c_target_mb * Gv)
-        assert s_avg > s_plug  # strict Jensen inequality!
+        assert s_avg > s_plug  # strict convexity!
         jensen_rows.append({
             "Gamma_p": float(Gv),
             "S_Au_WS_avg": float(s_avg),
             "S_Au_plugin": float(s_plug),
             "S_ratio_avg_over_plug": float(s_avg / s_plug),
-            "WW_1mExp_WS_avg": float(w_avg),
-            "WW_1mExp_plugin": float(w_plug),
-            "WW_ratio_avg_over_plug": float(w_avg / w_plug),
+            "WW_norm_h_WS_avg": float(h_avg),
+            "WW_norm_h_plugin": float(h_plug),
+            "WW_norm_h_ratio_avg_over_plug": float(h_avg / h_plug),
         })
 
-    # Verify exact GBW WW mixture second moment matches E[c^2]/E[c]^2 numerically!
-    def f_ws_avg(k):
-        return (2 / (r_adj * c_target_mb * Qs0_sq)) * sum(
-            p * mp.e1(k * k / (r_adj * cv * Qs0_sq)) for p, cv in zip(p_mb, c_grid) if cv > 0
+    # Exact single-T_A GBW WW mixture: f_ws_single(k) = sum_i p_i * (2/(r*c_i*Qs0^2)) E_1(k^2/(r*c_i*Qs0^2))
+    def f_ws_single(k):
+        return sum(
+            p * (2 / (r_adj * cv * Qs0_sq)) * mp.e1(k * k / (r_adj * cv * Qs0_sq))
+            for p, cv in zip(p_mb, c_grid) if cv > 0
         )
-    # Use exact analytic integral: int k^3 * 2/(r E[c] Qs0^2) E_1(k^2/(r c Qs0^2)) dk = (1/2) * r c^2 Qs0^2 / E[c]
-    k2_ws_exact = mp.mpf("0.5") * r_adj * Qs0_sq * sum(p * cv * cv for p, cv in zip(p_mb, c_grid)) / c_target_mb
+
+    def f_gbw_plug(k):
+        qsA2 = r_adj * c_target_mb * Qs0_sq
+        return (2 / qsA2) * mp.e1(k * k / qsA2)
+
+    k2_p_exact = mp.mpf("0.5") * r_adj * Qs0_sq
+    k2_ws_exact = mp.mpf("0.5") * r_adj * Qs0_sq * sum(p * cv for p, cv in zip(p_mb, c_grid))
     k2_plug_exact = mp.mpf("0.5") * r_adj * Qs0_sq * c_target_mb
-    assert abs(k2_ws_exact / k2_plug_exact - jensen_ratio_k2) < mp.mpf("1e-35")
-    # Also check via numerical quadrature on k in (0, 15) at 25 dps (fast & exact)
+    single_TA_k2_ratio = k2_ws_exact / k2_plug_exact
+    single_TA_delta_k2_ratio = (k2_ws_exact - k2_p_exact) / (k2_plug_exact - k2_p_exact)
+    assert abs(single_TA_k2_ratio - 1) < mp.mpf("1e-35")
+    assert abs(single_TA_delta_k2_ratio - 1) < mp.mpf("1e-35")
+
+    k4_ws_exact = mp.mpf(2) / 3 * (r_adj * Qs0_sq) ** 2 * sum(p * cv * cv for p, cv in zip(p_mb, c_grid))
+    k4_plug_exact = mp.mpf(2) / 3 * (r_adj * c_target_mb * Qs0_sq) ** 2
+    assert abs(k4_ws_exact / k4_plug_exact - kurtosis_ratio_k4) < mp.mpf("1e-35")
+
+    # Independent numerical quadrature verification at 25 dps
     mp.mp.dps = 25
-    k_norm = mp.quad(lambda k: k * f_ws_avg(k), [0, mp.mpf("20")])
-    k_m2 = mp.quad(lambda k: k**3 * f_ws_avg(k), [0, mp.mpf("20")])
+    k_norm = mp.quad(lambda k: k * f_ws_single(k), [0, mp.mpf("25")])
+    k_m2 = mp.quad(lambda k: k**3 * f_ws_single(k), [0, mp.mpf("25")])
+    k_m4 = mp.quad(lambda k: k**5 * f_ws_single(k), [0, mp.mpf("25")])
+    # Illustrative truncated k_T-RMS comparison on [0, 3.4] GeV (showing shape effect at fixed <k_T^2>)
+    k_max_cut = mp.mpf("3.4")
+    p_acc_ws = mp.quad(lambda k: k * f_ws_single(k), [0, k_max_cut])
+    m2_cut_ws = mp.quad(lambda k: k**3 * f_ws_single(k), [0, k_max_cut])
+    p_acc_pl = mp.quad(lambda k: k * f_gbw_plug(k), [0, k_max_cut])
+    m2_cut_pl = mp.quad(lambda k: k**3 * f_gbw_plug(k), [0, k_max_cut])
+    rms_cut_ws = mp.sqrt(m2_cut_ws / p_acc_ws)
+    rms_cut_pl = mp.sqrt(m2_cut_pl / p_acc_pl)
     mp.mp.dps = 40
     assert abs(k_norm - 1) < mp.mpf("1e-5")
-    assert abs(k_m2 - k2_ws_exact) / k2_ws_exact < mp.mpf("1e-4")
+    assert abs(k_m2 / k2_plug_exact - 1) < mp.mpf("1e-4")
+    assert abs(k_m4 / k4_plug_exact - kurtosis_ratio_k4) / kurtosis_ratio_k4 < mp.mpf("1e-3")
 
-    # Also compute exact centrality-binned c moments (0-20%, 20-40%, 40-60%, 60-80%, 80-100%)
-    # sorted by decreasing T_A (increasing b_imp)!
+    # Centrality-binned c moments (0-20%, ..., 80-100%); <k_T^2> ratio is 1.0 in every bin
     cum_w = mp.mpf(0)
     cent_edges = [(0.0, 0.2), (0.2, 0.4), (0.4, 0.6), (0.6, 0.8), (0.8, 1.0)]
     cent_bins = []
-    # Build (b, p, c) cumulative probability
     cum_list = []
     for bv, pv, cv in zip(b_grid, p_mb, c_grid):
         cum_w += pv
@@ -250,7 +256,8 @@ def build_results() -> dict:
             "centrality_pct": f"{int(lo_f*100)}-{int(hi_f*100)}%",
             "b_range_fm": [round(sub[0][0], 2), round(sub[-1][0], 2)],
             "mean_c": round(c_m, 4),
-            "jensen_k2_factor": round(c_m2 / (c_m * c_m), 5),
+            "single_TA_k2_ratio": 1.0,
+            "kurtosis_k4_factor": round(c_m2 / (c_m * c_m), 5),
         })
 
     # Ke et al. (2609.04964) C_T quantitative illustration (N_tot=12, k_T_rms_p=1.2, Au=1.45 GeV)
@@ -278,14 +285,9 @@ def build_results() -> dict:
             "Delta_CT_momcons": float(ct_val(kau2, "cons") - ct_val(kp2, "cons")),
         })
 
-    # Notice compare Issue #8032 §3.4: WS min-bias (+0.00552) vs plug-in c=2.67 (+0.00460) -> ratio = 1.200!
-    # Check our exact GBW Jensen ratio k2 (E[c^2]/E[c]^2) gives Delta<k_T^2>_WS / Delta<k_T^2>_plug = (E[c^2]/E[c] - 1)/(E[c] - 1)!
-    delta_k2_ratio_ws = (float(jensen_ratio_k2) * float(c_target_mb) - 1.0) / (float(c_target_mb) - 1.0)
-    # Wait: for Issue #8032: E[c^2]/E[c] = 1.198 * 2.67 = 3.20 => (3.20 - 1)/(2.67 - 1) = 1.32!
-    # (Whereas sqrt broadening scales slightly softer due to Sudakov + cut dilution: +20% observed!)
-
+    h_ratio_G0p5 = jensen_rows[2]["WW_norm_h_ratio_avg_over_plug"]
     return {
-        "theorem": "T4_woods_saxon_jensen_and_global_recoil_CT",
+        "theorem": "T4_single_TA_woods_saxon_and_global_recoil_CT",
         "symbolic_proofs": sym,
         "au197_woods_saxon": {
             "R_fm": float(R_au),
@@ -301,25 +303,49 @@ def build_results() -> dict:
             "c_at_b0": float(c_max_b0),
             "std_c_MB": float(c_std_mb),
             "rel_var_c_MB": float(rel_var_c),
-            "jensen_k2_ratio_E_c2_over_Ec2": float(jensen_ratio_k2),
-            "jensen_delta_k2_amplification_vs_plugin": float(delta_k2_ratio_ws),
+            "single_TA_k2_ratio_over_plugin": float(single_TA_k2_ratio),
+            "single_TA_delta_k2_ratio_over_plugin": float(single_TA_delta_k2_ratio),
+            "kurtosis_k4_ratio_E_c2_over_Ec2": float(kurtosis_ratio_k4),
+            "geom_area_k2_ratio_check": float(k2_geom_ratio),
             "quad_norm_check": float(k_norm),
+            "quad_k2_ratio_check": float(k_m2 / k2_plug_exact),
+            "quad_k4_ratio_check": float(k_m4 / k4_plug_exact),
+        },
+        "truncated_gbw_shape_check_kmax_3p4": {
+            "k_max_GeV": 3.4,
+            "Qs0_sq_GeV2": 0.10,
+            "c_MB": 2.67,
+            "acc_WS_single": float(p_acc_ws),
+            "acc_plugin": float(p_acc_pl),
+            "cond_kT_rms_WS_single_GeV": float(rms_cut_ws),
+            "cond_kT_rms_plugin_GeV": float(rms_cut_pl),
+            "rms_ratio_WS_over_plugin": float(rms_cut_ws / rms_cut_pl),
         },
         "jensen_inequality_checks": jensen_rows,
         "centrality_bins_au197": cent_bins,
         "global_recoil_CT_model": ct_rows,
-        "issue_8032_ws_check": {
-            "plugin_c2p67_shift_rad": 0.00460,
-            "ws_mb_shift_rad": 0.00552,
-            "observed_ws_over_plugin_ratio": round(0.00552 / 0.00460, 4),
-            "note": "Sign and O(20-30%) magnitude match exact Jensen convexity/concavity theorem (GBW upper limit on Delta<k_T^2> ratio reported above; Sudakov + cut attenuate slightly).",
+        "round1_correction_note": {
+            "withdrawn": [
+                "double-T_A 1.138 second-moment ratio",
+                "+22.1% (1.2205) Delta<k_T^2> amplification",
+                "'strictly broader' second-moment statement",
+                "AUD-06 audit entry attributing #8032's +20.0% shift to Jensen concavity",
+            ],
+            "note_on_8032_shift": (
+                "Under single-T_A weighting, the GBW WW second-moment ratio to plug-in c=2.67 "
+                "is identically 1.0 (while <c>_{b<=3 fm}=3.6493 matches #8032's 3.649). Explaining "
+                "#8032 Sec. 3.4's reported WS vs plug-in shift (+0.00552 vs +0.00460 rad) requires "
+                "inspecting #8032's weighting code (not included in this repository)."
+            ),
         },
         "cpp_reference": {
             "rho0_fm3": mp.nstr(rho0, 16),
             "T_A_0_fm2": mp.nstr(T0, 16),
             "mean_T_A_MB_fm2": mp.nstr(mean_TA_mb, 16),
-            "jensen_k2_ratio": mp.nstr(jensen_ratio_k2, 16),
+            "single_TA_k2_ratio": mp.nstr(single_TA_k2_ratio, 16),
+            "kurtosis_k4_ratio": mp.nstr(kurtosis_ratio_k4, 16),
             "mean_c_central_ble3": mp.nstr(c_cent_mean, 16),
+            "ww_norm_h_ratio_G0p5": mp.nstr(h_ratio_G0p5, 16),
         },
     }
 
@@ -339,8 +365,8 @@ def main() -> None:
         ws = res["au197_woods_saxon"]
         print(
             f"T4_VERIFY=PASS mean_c_cent={ws['mean_c_central_ble3']:.4f} "
-            f"jensen_k2_ratio={ws['jensen_k2_ratio_E_c2_over_Ec2']:.5f} "
-            f"d_k2_amp={ws['jensen_delta_k2_amplification_vs_plugin']:.4f}"
+            f"single_TA_k2_ratio={ws['single_TA_k2_ratio_over_plugin']:.6f} "
+            f"kurtosis_k4_ratio={ws['kurtosis_k4_ratio_E_c2_over_Ec2']:.5f}"
         )
     else:
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)

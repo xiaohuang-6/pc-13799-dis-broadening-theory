@@ -101,17 +101,6 @@
       "source": "Issue #8032 (PC-13799) Sec. 3.4"
     },
     {
-      "computed": 1.2,
-      "flagged": true,
-      "id": "AUD-06",
-      "item": "WS min-bias / plug-in (c=2.67) broadening ratio (0.00552 / 0.00460)",
-      "mode": "checked_by_calculation",
-      "note": "Flagged intentionally: optical Glauber averaging shifts the dijet broadening +20.0% above single mean-exponent plug-in c=2.67, explained by Theorem 4 Jensen concavity of 1 - exp(-(N_c/C_F) c Gamma_p).",
-      "rel_diff_pct": 20.0,
-      "reported": 1.0,
-      "source": "Issue #8032 Sec. 3.4 vs Theorem 4"
-    },
-    {
       "computed": 1.0,
       "flagged": false,
       "id": "AUD-07",
@@ -142,7 +131,7 @@
       "note": "Exact agreement (MC observed=0.94519 due to small-v boundary noise; 100% match for >5-sigma rows), while conditional variance increases in 32,768/32,768 rows.",
       "rel_diff_pct": 0.0235,
       "reported": 0.974106,
-      "source": "Legacy HPC pivot archive (jobs/PC-13799/results_{0..3}.json)"
+      "source": "Legacy MC generator (src/legacy_pivot_gen.cpp, data/legacy_pivot_summary.json)"
     },
     {
       "computed": 0.75,
@@ -236,7 +225,7 @@
       "source": "arXiv:2008.04372v1 (JHEP 01 (2021) 052)"
     }
   ],
-  "n_calculated_checks": 16,
-  "n_flagged": 8,
+  "n_calculated_checks": 15,
+  "n_flagged": 7,
   "n_manual_reading_only": 14
 }
